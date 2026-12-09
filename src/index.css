@@ -525,6 +525,8 @@
     padding: 0.1em 0.35em;
     color: var(--color-ink);
     font-size: 0.875em;
+    /* Un código largo sin espacios (una URL, un parámetro) no debe ensanchar la página en el celular. */
+    overflow-wrap: anywhere;
   }
 
   .prosa pre {
