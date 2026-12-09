@@ -512,6 +512,195 @@ function mostrar_cuotas_mercado_pago() {
       },
     ],
   },
+  {
+    slug: 'tiendanube-vs-woocommerce',
+    seoTitle: 'Tiendanube vs WooCommerce: cuál conviene',
+    seoDescription:
+      'Tiendanube o WooCommerce para tu tienda online en Argentina: costos reales, comisiones, control, SEO y mantenimiento, con una guía para elegir según tu negocio.',
+    corto: 'Tiendanube vs WooCommerce',
+    categoria: 'E-commerce · Plataformas',
+    h1: ['Tiendanube vs WooCommerce: ', 'cuál le conviene a tu tienda'],
+    bajada:
+      'Las dos sirven para vender online en Argentina, pero funcionan distinto: una es un servicio que pagás por mes y la otra, un software que instalás en tu propio sitio. Te explico qué cambia en costos, control y trabajo diario, y cómo elegir.',
+    publicado: '2026-12-09',
+    servicio: 'ecommerce',
+    cta: {
+      titulo: '¿No sabés cuál elegir para tu tienda?',
+      bajada: 'Contame qué vendés, cuánto y cómo, y te recomiendo la plataforma con los números de tu caso. El diagnóstico es gratis.',
+      whatsapp: 'Hola Daniel, leí tu guía de Tiendanube vs WooCommerce y quería consultarte por mi tienda.',
+    },
+    secciones: [
+      {
+        id: 'respuesta-corta',
+        titulo: 'La respuesta corta',
+        bloques: [
+          {
+            ul: [
+              '**Elegí Tiendanube** si querés empezar rápido, no tenés a nadie que se ocupe de la parte técnica y tu tienda no necesita funciones fuera de lo común. Pagás un abono mensual y la plataforma se encarga del servidor, la seguridad y las actualizaciones.',
+              '**Elegí WooCommerce** si necesitás funciones a medida, querés control total sobre el sitio y los datos, o ya tenés un sitio en WordPress. No pagás abono ni comisión a la plataforma, pero sí hosting, plugins y alguien que lo mantenga.',
+            ],
+          },
+          {
+            p: 'No hay una mejor en general: hay una que encaja mejor con tu catálogo, tu volumen de ventas y quién se va a ocupar de la tienda.',
+          },
+        ],
+      },
+      {
+        id: 'diferencia',
+        titulo: 'La diferencia de fondo',
+        bloques: [
+          {
+            p: '**Tiendanube** es una plataforma “llave en mano”: te registrás, elegís un diseño, cargás productos y vendés. El servidor, la seguridad y las actualizaciones son problema de ellos. A cambio, trabajás dentro de lo que la plataforma permite: podés sumar funciones con su tienda de aplicaciones, pero no modificar el sistema por dentro.',
+          },
+          {
+            p: '**WooCommerce** es un plugin gratuito de WordPress que convierte un sitio en una tienda. Vos (o quien contrates) elegís el hosting, lo instalás y lo mantenés. A cambio, tenés acceso a todo: el código, la base de datos y cualquiera de los miles de plugins de WordPress.',
+          },
+          {
+            p: 'Es la diferencia entre alquilar un local equipado y construir el tuyo: el alquiler arranca más rápido y sin sorpresas; lo propio se adapta a lo que necesites, pero el mantenimiento corre por tu cuenta.',
+          },
+        ],
+      },
+      {
+        id: 'costos',
+        titulo: 'Cuánto cuesta cada una',
+        bloques: [
+          {
+            p: 'Los precios en pesos cambian seguido, así que en lugar de montos te dejo de qué se compone el costo de cada una. Con esto podés pedir los valores del día y armar tu propia cuenta.',
+          },
+          {
+            tabla: {
+              titulo: 'De qué se compone el costo de cada plataforma',
+              columnas: ['', 'Tiendanube', 'WooCommerce'],
+              filas: [
+                ['Plataforma', 'Abono mensual según el plan (hay un plan gratuito con funciones limitadas)', 'Gratis'],
+                ['Hosting y seguridad', 'Incluidos', 'Un plan de hosting mensual o anual'],
+                ['Dominio', 'Lo pagás aparte (el .com.ar se registra en NIC Argentina)', 'Lo pagás aparte'],
+                ['Comisión de la plataforma por venta', 'Ninguna con Pago Nube; con otros medios, un porcentaje que baja en los planes más caros', 'Ninguna'],
+                ['Comisión del medio de pago', 'La de Pago Nube o la del medio que uses', 'La de Mercado Pago o el medio que uses'],
+                ['Funciones extra', 'Apps de su tienda, muchas con abono mensual', 'Plugins: muchos gratis, otros con licencia anual'],
+                ['Mantenimiento', 'Incluido', 'Actualizaciones, copias de seguridad y seguridad: tu tiempo o un servicio pago'],
+              ],
+            },
+          },
+          {
+            p: 'El punto que más se pasa por alto es el **costo por transacción de Tiendanube**: si cobrás con un medio de pago que no es Pago Nube (por ejemplo, Mercado Pago), la plataforma cobra un porcentaje de cada venta, que según [su centro de ayuda](https://ayuda.tiendanube.com/es_AR/123484-costos-por-transaccion/que-son-los-costos-por-transaccion-de-tiendanube) va del 2 % en el plan Esencial al 0,7 % en el plan Escala. Ese porcentaje se suma a la comisión del medio de pago.',
+          },
+          {
+            nota: {
+              titulo: 'Un ejemplo para hacer la cuenta',
+              texto:
+                'Si vendés $5.000.000 por mes cobrando con Mercado Pago en el plan Esencial, el 2 % son $100.000 por mes para la plataforma, además del abono y de la comisión de Mercado Pago. Con ese volumen, conviene comparar contra un plan más alto, contra cobrar con Pago Nube o contra el costo fijo de una tienda en WooCommerce. Revisá siempre los valores vigentes en la [página de planes de Tiendanube](https://www.tiendanube.com/planes-y-precios).',
+            },
+          },
+          {
+            p: 'En WooCommerce el costo fijo es más bajo y no crece con las ventas, pero el mantenimiento existe aunque no figure en una factura: si no lo hacés vos, lo pagás a alguien. Una tienda en WordPress sin actualizar es una tienda expuesta.',
+          },
+        ],
+      },
+      {
+        id: 'control',
+        titulo: 'Control y personalización',
+        bloques: [
+          {
+            p: 'Acá está la diferencia más grande. En Tiendanube podés cambiar el diseño y sumar funciones con apps, pero lo que la tienda puede hacer lo define la plataforma: si algo no existe como app, en general no se puede hacer.',
+          },
+          {
+            p: 'En WooCommerce se puede hacer prácticamente cualquier cosa, porque tenés el código. Un ejemplo real: para Maxtecno desarrollé [un plugin que muestra las cuotas de Mercado Pago](/trabajos/calculadora-cuotas-mercado-pago/) en la ficha, el carrito y el checkout, y suma el recargo al pedido. Es una función a medida que en una plataforma cerrada depende de que exista una app que haga exactamente eso. Si te interesa ese tema puntual, lo explico en [la guía de cuotas en WooCommerce](/guias/cuotas-mercado-pago-woocommerce/).',
+          },
+          {
+            p: 'La contracara: cada función que agregás en WooCommerce es algo más para mantener. Diez plugins mal elegidos pueden hacer la tienda lenta o romperla en una actualización.',
+          },
+        ],
+      },
+      {
+        id: 'dia-a-dia',
+        titulo: 'El trabajo de todos los días',
+        bloques: [
+          {
+            ul: [
+              '**Cargar productos y gestionar pedidos:** las dos lo resuelven bien. El panel de Tiendanube es más simple para alguien sin experiencia; el de WooCommerce tiene más opciones y más pantallas.',
+              '**Envíos:** las dos se integran con los correos y las logísticas más usadas en Argentina, Tiendanube de forma nativa o con apps, WooCommerce con plugins.',
+              '**Mercado Libre:** si también vendés ahí, revisá cómo se sincronizan el stock y los precios en cada plataforma antes de elegir, porque es lo que más trabajo ahorra (o genera).',
+              '**Soporte:** Tiendanube tiene soporte propio en español. WooCommerce depende de tu hosting, de la documentación (mucha en inglés) y de quien te haya armado la tienda.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'seo',
+        titulo: 'SEO: ¿cuál posiciona mejor en Google?',
+        bloques: [
+          {
+            p: 'Las dos pueden posicionar bien: Google no premia una plataforma, premia tiendas rápidas, con buenas fichas de producto y contenido útil. Lo que cambia es cuánto control tenés.',
+          },
+          {
+            ul: [
+              '**Tiendanube** resuelve lo básico de fábrica (títulos, descripciones, sitemap, URLs legibles), lo que evita muchos errores comunes. A cambio, hay aspectos técnicos que no podés tocar.',
+              '**WooCommerce** te deja controlar todo: la estructura de URLs, los datos estructurados, la velocidad (que depende mucho del hosting) y, sobre todo, el contenido. WordPress es la mejor herramienta para sumar un blog o guías que atraigan visitas desde Google.',
+            ],
+          },
+          {
+            p: 'Si tu estrategia pasa por publicar contenido (guías, comparativas, tutoriales sobre lo que vendés), WooCommerce te da más herramientas. Si vas a vender sobre todo con redes y publicidad, la diferencia pesa menos.',
+          },
+        ],
+      },
+      {
+        id: 'como-elegir',
+        titulo: 'Cómo elegir según tu caso',
+        bloques: [
+          {
+            tabla: {
+              titulo: 'Qué plataforma conviene en cada caso',
+              columnas: ['Si tu caso es…', 'Te conviene'],
+              filas: [
+                ['Estás empezando y querés vender este mes', 'Tiendanube'],
+                ['No tenés quién se ocupe de la parte técnica', 'Tiendanube'],
+                ['Catálogo simple y procesos estándar', 'Tiendanube'],
+                ['Necesitás funciones que no existen como app', 'WooCommerce'],
+                ['Vendés mucho con medios de pago distintos de Pago Nube', 'Hacé la cuenta: WooCommerce suele salir más barato'],
+                ['Ya tenés un sitio en WordPress con contenido y visitas', 'WooCommerce'],
+                ['Querés publicar contenido para atraer visitas desde Google', 'WooCommerce'],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: 'migrar',
+        titulo: 'Si ya tenés tienda: ¿conviene migrar?',
+        bloques: [
+          {
+            p: 'Migrar tiene costo: productos, clientes, redirecciones de las URLs viejas (para no perder lo que ya posiciona en Google) y un período de ajuste. Vale la pena cuando la plataforma actual te frena de verdad: comisiones que crecen con las ventas, funciones que no podés tener o una tienda que no podés mantener.',
+          },
+          {
+            p: 'Antes de decidir, anotá qué te falta hoy, cuánto te cuesta por mes en total (abono, comisiones y apps) y cuánto vendés. Con esos tres datos la respuesta suele quedar clara.',
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        pregunta: '¿Tiendanube cobra comisión por venta?',
+        respuesta:
+          'Si cobrás con Pago Nube, la plataforma no cobra costo por transacción. Si usás otro medio de pago, como Mercado Pago, cobra un porcentaje de cada venta que depende del plan: según su centro de ayuda, va del 2 % en el plan Esencial al 0,7 % en el plan Escala. A eso se suma la comisión del medio de pago.',
+      },
+      {
+        pregunta: '¿WooCommerce es gratis?',
+        respuesta:
+          'El plugin es gratis y no cobra comisión por venta, pero necesitás hosting y dominio, probablemente algún plugin o tema pago, y mantenimiento: actualizaciones, copias de seguridad y seguridad.',
+      },
+      {
+        pregunta: '¿Puedo pasar mi tienda de Tiendanube a WooCommerce?',
+        respuesta:
+          'Sí. Los productos se pueden exportar e importar, y el dominio se puede apuntar a la tienda nueva. Lo importante es redirigir las URLs viejas a las nuevas para no perder el posicionamiento en Google.',
+      },
+      {
+        pregunta: '¿Y Shopify?',
+        respuesta:
+          'Es otra plataforma llave en mano, muy completa y con una gran tienda de apps, pensada para un mercado más global. Para una pyme argentina suele pesar más la integración con los medios de pago y la logística locales, por eso la comparación más frecuente es entre Tiendanube y WooCommerce.',
+      },
+    ],
+  },
 ]
 
 export const getGuia = (slug) => guias.find((g) => g.slug === slug)
