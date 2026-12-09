@@ -9,16 +9,18 @@ import Acento from '../components/Acento.jsx'
 import { getTrabajos } from '../data/trabajos.js'
 import { contactoHref } from '../data/navegacion.js'
 import { site, absoluteUrl } from '../config/site.js'
-import { persona, sitio } from '../data/schema.js'
+import { persona, sitio, migas } from '../data/schema.js'
+import { fechaModificacion } from '../lib/fechas.js'
 import { useLang, homePath, sectionHref, trabajoPath } from '../i18n/index.js'
 import { ui } from '../i18n/ui.js'
 import { trackEvent } from '../lib/analytics.js'
 import NotFound from './NotFound.jsx'
 
 function jsonLd(trabajo, lang) {
-  const t = ui[lang].proyecto
   const autor = persona(lang)
-  const url = absoluteUrl(trabajoPath(trabajo.slug, lang))
+  const path = trabajoPath(trabajo.slug, lang)
+  const url = absoluteUrl(path)
+  const modificado = fechaModificacion(path)
   return [
     {
       '@context': 'https://schema.org',
@@ -28,21 +30,14 @@ function jsonLd(trabajo, lang) {
       url,
       image: absoluteUrl(trabajo.portada.src),
       dateCreated: trabajo.anio,
+      ...(modificado && { dateModified: modificado }),
       inLanguage: ui[lang].htmlLang,
       creator: { '@type': 'Person', '@id': autor['@id'], name: autor.name, url: autor.url },
       isPartOf: { '@type': 'WebSite', '@id': sitio['@id'], name: sitio.name, url: sitio.url },
       about: trabajo.servicios,
       keywords: trabajo.herramientas.join(', '),
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t.inicio, item: absoluteUrl(homePath(lang)) },
-        { '@type': 'ListItem', position: 2, name: t.trabajos, item: absoluteUrl(sectionHref(lang, 'trabajos')) },
-        { '@type': 'ListItem', position: 3, name: trabajo.titulo, item: url },
-      ],
-    },
+    migas(lang, trabajo.titulo, url),
   ]
 }
 
@@ -123,17 +118,18 @@ export default function Proyecto() {
   let numero = 0
   const n = () => String(++numero).padStart(2, '0')
 
+  // Para compartir se usa un JPG 1200×630 (`og`): LinkedIn y WhatsApp no siempre muestran WebP.
   return (
     <>
       <Seo
-        title={t.seoTitle(trabajo)}
-        description={trabajo.resumen}
+        title={trabajo.seoTitle ?? t.seoTitle(trabajo)}
+        description={trabajo.seoDescription ?? trabajo.resumen}
         path={trabajoPath(trabajo.slug, lang)}
         alternates={{ es: trabajoPath(trabajo.slug, 'es'), en: trabajoPath(trabajo.slug, 'en') }}
-        image={trabajo.portada.src}
+        image={trabajo.og?.src ?? trabajo.portada.src}
         imageAlt={trabajo.portada.alt}
-        imageWidth={trabajo.portada.width}
-        imageHeight={trabajo.portada.height}
+        imageWidth={trabajo.og?.width ?? trabajo.portada.width}
+        imageHeight={trabajo.og?.height ?? trabajo.portada.height}
         type="article"
         noindex={trabajo.ejemplo}
         jsonLd={jsonLd(trabajo, lang)}

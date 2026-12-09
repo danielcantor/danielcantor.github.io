@@ -7,6 +7,9 @@ import { localize } from '../i18n/localize.js'
 //
 // Imágenes: van en public/img/trabajos/ (WebP). Medidas recomendadas:
 // tarjeta 800×600, portada 1600×700, antes/después 1200×900, galería 800×600.
+// `og` es la imagen para compartir en redes: JPG 1200×630, que `npm run images` genera
+// a partir de la portada (mi-cliente-portada → mi-cliente-og.jpg).
+// `seoTitle` y `seoDescription` son lo que muestra Google: hasta ~45 y ~155 caracteres.
 
 export const trabajos = [
   {
@@ -16,6 +19,9 @@ export const trabajos = [
     resultado: '7 landings rediseñadas',
     titular: 'Escuela Pato Valentín: landings más claras, pensadas para su público',
     titularAcento: 'su público', // Final del titular que va en serif cursiva.
+    seoTitle: 'Caso Escuela Pato Valentín: rediseño de landings', // Título para Google (sin el " | Daniel Cantor", que se agrega solo).
+    seoDescription:
+      'Rediseño de las landings de cursos de una escuela online de acuarela, con el editor atómico de Elementor y un sistema de estilos globales reutilizable.',
     resumen:
       'Reconstrucción de las landings de cursos y clases gratuitas de una escuela online de acuarela, con el editor atómico de Elementor y un sistema de estilos globales reutilizable.',
     cliente: 'Escuela Pato Valentín',
@@ -37,6 +43,7 @@ export const trabajos = [
       width: 1600,
       height: 700,
     },
+    og: { src: '/img/trabajos/escuela-pato-valentin-og.jpg', width: 1200, height: 630 }, // Imagen para compartir (JPG).
     metricasTitulo: 'El proyecto en números',
     metricas: [
       { to: 7, label: 'landings reconstruidas sin tocar las originales' },
@@ -102,6 +109,9 @@ export const trabajos = [
     resultado: 'Cuotas visibles de la ficha al pago',
     titular: 'Calculadora de cuotas Mercado Pago: el precio en cuotas, claro antes de pagar',
     titularAcento: 'antes de pagar',
+    seoTitle: 'Plugin de cuotas Mercado Pago para WooCommerce', // Título para Google (sin el " | Daniel Cantor", que se agrega solo).
+    seoDescription:
+      'Plugin de WordPress para Maxtecno: muestra cada plan de cuotas en la ficha, deja elegirlo en el checkout y le pasa a Mercado Pago el total correcto.',
     resumen:
       'Un plugin de WordPress para Maxtecno que muestra cuánto sale cada plan de cuotas en la ficha de producto, deja elegirlo en el checkout y le pasa a Mercado Pago el total correcto.',
     cliente: 'Maxtecno',
@@ -123,6 +133,7 @@ export const trabajos = [
       width: 1600,
       height: 700,
     },
+    og: { src: '/img/trabajos/calculadora-cuotas-mercado-pago-og.jpg', width: 1200, height: 630 }, // Imagen para compartir (JPG).
     metricasTitulo: 'El plugin en números',
     metricas: [
       { to: 4, label: 'lugares donde se ven las cuotas: ficha, shortcode, carrito y checkout' },
@@ -181,6 +192,9 @@ const traducciones = {
       resultado: '7 landing pages redesigned',
       titular: 'Escuela Pato Valentín: clearer landing pages, designed for their audience',
       titularAcento: 'their audience',
+      seoTitle: 'Escuela Pato Valentín: landing page redesign',
+      seoDescription:
+        'A rebuild of the course and free-class landing pages for an online watercolor school, using Elementor’s new atomic editor and a reusable global style system.',
       resumen:
         'A rebuild of the course and free-class landing pages for an online watercolor school, using Elementor’s new atomic editor and a reusable global style system.',
       rubro: 'Online education · Art',
@@ -249,6 +263,9 @@ const traducciones = {
       resultado: 'Installments visible from product page to checkout',
       titular: 'Mercado Pago installment calculator: monthly payments, clear before checkout',
       titularAcento: 'before checkout',
+      seoTitle: 'Mercado Pago installments plugin for WooCommerce',
+      seoDescription:
+        'A WordPress plugin for Maxtecno that shows each installment plan on the product page, lets shoppers pick one at checkout and sends Mercado Pago the right total.',
       resumen:
         'A WordPress plugin for Maxtecno that shows what each installment plan costs on the product page, lets shoppers pick one at checkout and sends the right total to Mercado Pago, Latin America’s leading payment platform.',
       rubro: 'Consumer tech · Online store',

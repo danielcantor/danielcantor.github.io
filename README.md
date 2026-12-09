@@ -33,7 +33,11 @@ Buscá `TODO` en el código para ver todo lo que falta completar.
 1. `vite build` genera el bundle del navegador.
 2. `vite build --ssr` genera una versión para Node de la app.
 3. `scripts/prerender.js` renderiza cada ruta de `src/routes.js` a HTML (con contenido,
-   metadatos y JSON-LD), escribe `404.html` y arma `sitemap.xml`.
+   metadatos y JSON-LD), escribe `404.html`, arma `sitemap.xml` y genera `llms.txt`
+   (resumen del sitio para asistentes de IA, ver `scripts/llms.js`).
+
+La fecha de modificación de cada página (`<lastmod>` del sitemap y `dateModified` del JSON-LD)
+sale del último commit que tocó los archivos de su contenido (`fuentes` en `src/routes.js`).
 
 Cada proyecto de `src/data/trabajos.js` genera su página en `/trabajos/<slug>/`.
 Mientras tenga `ejemplo: true`, muestra un aviso, lleva `noindex` y no entra al sitemap.
@@ -62,10 +66,14 @@ Mientras tenga `ejemplo: true`, muestra un aviso, lleva `noindex` y no entra al 
 - [ ] (Opcional) Logo en SVG.
 
 **Google**
-- [ ] Google Search Console: agregar la propiedad de dominio `danielcantor.com.ar` (verificación por registro TXT en el DNS).
+- [x] Google Search Console: agregar la propiedad de dominio `danielcantor.com.ar` (verificación por registro TXT en el DNS).
 - [ ] Enviar `https://danielcantor.com.ar/sitemap.xml` en Search Console.
 - [ ] Revisar los datos estructurados con la Prueba de resultados enriquecidos de Google.
 - [ ] (Opcional) Perfil de empresa en Google para aparecer en Maps.
+
+**Bing y buscadores con IA**
+- [ ] Bing Webmaster Tools: importar el sitio desde Search Console y enviar el sitemap (ChatGPT Search y Copilot usan el índice de Bing).
+- [ ] Revisar que `https://danielcantor.com.ar/llms.txt` responda después de publicar.
 
 **Google Analytics 4**
 - [x] ID de medición cargado en `.env.production` (`VITE_GA_ID`).

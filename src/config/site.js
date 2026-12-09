@@ -11,6 +11,8 @@ export const site = {
   whatsappMessage: 'Hola Daniel, vi tu web y quería hacerte una consulta.',
   defaultDescription:
     'Diseño web en Buenos Aires: creación de sitios web para pymes, asesoría e-commerce y consultoría SEO para mejorar tu posicionamiento web.',
+  // TODO: foto de perfil (por ejemplo '/img/perfil.webp'). Cuando esté, se suma al JSON-LD de la persona.
+  photo: '',
   defaultImage: '/img/og-image.jpg',
   defaultImageAlt: 'Daniel Cantor: diseño web, e-commerce y SEO para pymes en Buenos Aires',
   defaultImageWidth: 1200,

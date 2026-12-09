@@ -56,7 +56,8 @@ for (const route of prerenderRoutes) {
 // sitemap.xml con las rutas indexables (los proyectos de ejemplo quedan afuera),
 // cada una con sus versiones en otros idiomas (hreflang).
 const { site } = await import(pathToFileURL(path.join(root, 'src', 'config', 'site.js')).href)
-const lastmod = new Date().toISOString().slice(0, 10)
+const { fechasPorRuta } = await import(pathToFileURL(path.join(root, 'scripts', 'fechas.js')).href)
+const fechas = fechasPorRuta(prerenderRoutes)
 const urls = prerenderRoutes
   .filter((route) => route.sitemap)
   .map((route) => {
@@ -66,12 +67,17 @@ const urls = prerenderRoutes
     const xDefault = route.alternates
       ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${new URL(route.alternates.es, site.url)}"/>`
       : ''
-    return `  <url>\n    <loc>${new URL(route.path, site.url)}</loc>${alternates}${xDefault}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${route.priority}</priority>\n  </url>`
+    return `  <url>\n    <loc>${new URL(route.path, site.url)}</loc>${alternates}${xDefault}\n    <lastmod>${fechas[route.path]}</lastmod>\n    <priority>${route.priority}</priority>\n  </url>`
   })
 await fs.writeFile(
   path.join(distDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
 )
 console.log(`  sitemap    ${urls.length} URL(s)  →  dist/sitemap.xml`)
+
+// llms.txt: resumen del sitio para asistentes de IA, armado con los mismos datos.
+const { llmsTxt } = await import(pathToFileURL(path.join(root, 'scripts', 'llms.js')).href)
+await fs.writeFile(path.join(distDir, 'llms.txt'), llmsTxt())
+console.log('  llms.txt   →  dist/llms.txt')
 
 await fs.rm(ssrDir, { recursive: true, force: true })
