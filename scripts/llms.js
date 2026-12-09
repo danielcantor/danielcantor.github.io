@@ -7,7 +7,8 @@ import { getTrabajos } from '../src/data/trabajos.js'
 import { faq } from '../src/data/faq.js'
 import { sobreMi } from '../src/data/sobreMi.js'
 import { ui } from '../src/i18n/ui.js'
-import { homePath, servicioPath, trabajoPath } from '../src/i18n/paths.js'
+import { guias } from '../src/data/guias.js'
+import { homePath, servicioPath, trabajoPath, guiaPath } from '../src/i18n/paths.js'
 
 const textos = {
   es: { servicios: 'Servicios', trabajos: 'Casos de trabajo', faq: 'Preguntas frecuentes', contacto: 'Contacto' },
@@ -26,6 +27,10 @@ function seccion(lang) {
   lineas.push('', `## ${t.trabajos}${lang === 'en' ? ' (English)' : ''}`, '')
   for (const trabajo of getTrabajos(lang).filter((x) => !x.ejemplo)) {
     lineas.push(`- [${trabajo.titular}](${absoluteUrl(trabajoPath(trabajo.slug, lang))}) (${trabajo.anio}): ${trabajo.resumen}`)
+  }
+  if (lang === 'es') {
+    lineas.push('', '## Guías', '')
+    for (const g of guias) lineas.push(`- [${g.seoTitle}](${absoluteUrl(guiaPath(g.slug))}): ${g.seoDescription}`)
   }
   lineas.push('', `## ${t.faq}${lang === 'en' ? ' (English)' : ''}`, '')
   for (const item of faq[lang]) lineas.push(`- **${item.pregunta}** ${item.respuesta}`)

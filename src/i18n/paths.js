@@ -26,3 +26,6 @@ export function alternatePath(pathname, lang) {
   const slugs = servicio && servicios.es.map((s) => s.slugs).find((s) => s.es === servicio[1] || s.en === servicio[1])
   return slugs ? servicioPath(slugs, lang) : homePath(lang)
 }
+
+// Guías: por ahora solo en español.
+export const guiaPath = (slug) => `/guias/${slug}/`

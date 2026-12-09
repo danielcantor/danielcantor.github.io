@@ -12,7 +12,8 @@ export default function SugerenciaIdioma() {
   const { pathname } = useLocation()
   const [visible, setVisible] = useState(false)
   const t = ui.en.sugerencia
-  const enEspanol = langFromPath(pathname) === 'es'
+  // Las guías no tienen versión en inglés: ahí no tiene sentido ofrecerla.
+  const enEspanol = langFromPath(pathname) === 'es' && !pathname.startsWith('/guias/')
 
   useEffect(() => {
     if (!enEspanol) return setVisible(false)

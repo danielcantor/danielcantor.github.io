@@ -23,6 +23,8 @@ npm run images     # convierte assets-src/ a WebP en public/img/
 | Pasos del proceso | `src/data/proceso.js` |
 | Sobre mí y herramientas | `src/data/sobreMi.js` |
 | Preguntas frecuentes | `src/data/faq.js` |
+| Guías (artículos en `/guias/<slug>/`) | `src/data/guias.js` |
+| Redirecciones de URLs viejas | `src/data/redirecciones.js` |
 | Datos estructurados (JSON-LD) | `src/data/schema.js` |
 | Imágenes | `public/img/` (WebP) |
 
