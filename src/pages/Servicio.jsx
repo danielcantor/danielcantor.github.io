@@ -12,9 +12,10 @@ import Acento from '../components/Acento.jsx'
 import { getServicio } from '../data/landings.js'
 import { servicios } from '../data/servicios.js'
 import { getTrabajos } from '../data/trabajos.js'
+import { guiasDeServicio } from '../data/guias.js'
 import { site } from '../config/site.js'
 import { sitio, persona, faqPage, servicioSchema } from '../data/schema.js'
-import { useLang, homePath, sectionHref, servicioPath } from '../i18n/index.js'
+import { useLang, homePath, sectionHref, servicioPath, guiaPath } from '../i18n/index.js'
 import { ui } from '../i18n/ui.js'
 import { trackEvent } from '../lib/analytics.js'
 import NotFound from './NotFound.jsx'
@@ -62,6 +63,8 @@ function Landing({ servicio, lang }) {
   const t = ui[lang].servicio
   const indice = servicios[lang].findIndex((s) => s.id === servicio.id)
   const otros = servicios[lang].filter((s) => s.id !== servicio.id)
+  // Las guías están solo en español.
+  const guias = lang === 'es' ? guiasDeServicio(servicio.id) : []
   const casos = getTrabajos(lang).filter((trabajo) => !trabajo.ejemplo && trabajo.servicios.includes(servicio.titulo))
   // Las secciones se numeran en el orden en que aparecen: los casos dependen de los datos.
   let numero = 0
@@ -223,6 +226,30 @@ function Landing({ servicio, lang }) {
             )}
           </div>
         </div>
+
+        {guias.length > 0 && (
+          <nav aria-labelledby="guias-servicio" className="mt-20 sm:mt-28">
+            <p id="guias-servicio" className="text-sm text-muted">Guías sobre este tema</p>
+            <ul className="filas mt-4">
+              {guias.map((guia) => (
+                <li key={guia.slug}>
+                  <Link
+                    to={guiaPath(guia.slug)}
+                    className="group grid gap-x-6 gap-y-1.5 py-5 no-underline sm:py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] md:items-baseline"
+                  >
+                    <span className="text-[clamp(1.375rem,2.4vw,1.875rem)] leading-tight font-semibold tracking-[-0.03em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-6">
+                      {guia.seoTitle}
+                    </span>
+                    <span className="text-soft">{guia.seoDescription}</span>
+                    <span className="text-[0.9375rem] font-semibold whitespace-nowrap text-accent-text">
+                      Leer la guía <span aria-hidden="true">&nbsp;→</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <nav aria-labelledby="otros-servicios" className="mt-20 sm:mt-28">
           <p id="otros-servicios" className="text-sm text-muted">{t.otros}</p>

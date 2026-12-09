@@ -71,7 +71,7 @@ function Bloque({ bloque }) {
   if (bloque.tabla) {
     const [vacia, ...columnas] = bloque.tabla.columnas
     return (
-      <div className="tabla" tabIndex={0} role="region" aria-label="Comparación de opciones">
+      <div className="tabla" tabIndex={0} role="region" aria-label={bloque.tabla.titulo ?? 'Tabla'}>
         <table>
           <thead>
             <tr>
@@ -246,11 +246,9 @@ export default function Guia() {
         <div className="mx-auto grid max-w-page gap-x-6 gap-y-8 px-4 py-16 sm:px-6 sm:py-22 lg:grid-cols-12 lg:items-end lg:px-10">
           <div className="flex flex-col gap-4 lg:col-span-8">
             <h2 id="cta" className="text-[clamp(2.125rem,5vw,4rem)] leading-none font-semibold tracking-[-0.04em] text-balance">
-              ¿Querés las cuotas a la vista en tu tienda?
+              {guia.cta.titulo}
             </h2>
-            <p className="text-night-text sm:text-lg">
-              Contame cómo vendés hoy y te digo qué opción te conviene. El diagnóstico es gratis.
-            </p>
+            <p className="text-night-text sm:text-lg">{guia.cta.bajada}</p>
           </div>
           <div className="flex flex-col items-start gap-2 lg:col-span-4">
             <a
@@ -260,7 +258,7 @@ export default function Guia() {
             >
               {ui[lang].cta.diagnostico} <span aria-hidden="true">→</span>
             </a>
-            <WhatsAppButton ubicacion="guia" variante="link" message="Hola Daniel, leí tu guía de cuotas de Mercado Pago en WooCommerce y quería hacerte una consulta.">
+            <WhatsAppButton ubicacion="guia" variante="link" message={guia.cta.whatsapp}>
               WhatsApp
             </WhatsAppButton>
           </div>

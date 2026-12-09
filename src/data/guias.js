@@ -5,7 +5,10 @@
 // Los links que empiezan con / son internos.
 //
 // Tipos de bloque: { p }, { ul: [...] }, { ol: [...] }, { codigo, lenguaje },
-// { nota: { titulo, texto } } y { tabla: { columnas: [...], filas: [[...], ...] } }.
+// { nota: { titulo, texto } } y { tabla: { titulo, columnas: [...], filas: [[...], ...] } }.
+//
+// `trabajo` (slug de un caso) y `servicio` (id de servicio) son opcionales: la guía los enlaza
+// y aparece en la página de ese caso y de ese servicio. `cta` es el cierre de la página.
 
 export const guias = [
   {
@@ -22,6 +25,11 @@ export const guias = [
     // Caso y servicio relacionados (slug del caso e id del servicio).
     trabajo: 'calculadora-cuotas-mercado-pago',
     servicio: 'ecommerce',
+    cta: {
+      titulo: '¿Querés las cuotas a la vista en tu tienda?',
+      bajada: 'Contame cómo vendés hoy y te digo qué opción te conviene. El diagnóstico es gratis.',
+      whatsapp: 'Hola Daniel, leí tu guía de cuotas de Mercado Pago en WooCommerce y quería hacerte una consulta.',
+    },
     secciones: [
       {
         id: 'respuesta-corta',
@@ -213,6 +221,7 @@ function mostrar_cuotas_mercado_pago() {
         bloques: [
           {
             tabla: {
+              titulo: 'Comparación de las tres opciones',
               columnas: ['', 'Plugin de terceros', 'Fragmento de código', 'Plugin a medida'],
               filas: [
                 ['Tiempo para tenerlo', 'Una tarde', 'Una o dos horas', 'Una a tres semanas'],
@@ -267,6 +276,9 @@ function mostrar_cuotas_mercado_pago() {
 ]
 
 export const getGuia = (slug) => guias.find((g) => g.slug === slug)
+
+// Guías de un servicio (por id), para enlazarlas desde su landing.
+export const guiasDeServicio = (idServicio) => guias.filter((g) => g.servicio === idServicio)
 
 // Guía relacionada con un caso de trabajo, si la hay.
 export const guiaDeTrabajo = (slugTrabajo) => guias.find((g) => g.trabajo === slugTrabajo)
