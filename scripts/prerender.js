@@ -75,6 +75,19 @@ await fs.writeFile(
 )
 console.log(`  sitemap    ${urls.length} URL(s)  →  dist/sitemap.xml`)
 
+// Redirecciones de URLs viejas (ver src/data/redirecciones.js). No van al sitemap.
+const { redirecciones } = await import(pathToFileURL(path.join(root, 'src', 'data', 'redirecciones.js')).href)
+for (const [desde, hacia] of Object.entries(redirecciones)) {
+  const url = new URL(hacia, site.url).toString()
+  const outFile = path.join(distDir, desde.slice(1), 'index.html')
+  await fs.mkdir(path.dirname(outFile), { recursive: true })
+  await fs.writeFile(
+    outFile,
+    `<!doctype html>\n<html lang="es-AR">\n<head>\n<meta charset="utf-8">\n<title>Esta página se mudó</title>\n<link rel="canonical" href="${url}">\n<meta http-equiv="refresh" content="0; url=${url}">\n</head>\n<body>\n<p>Esta página se mudó a <a href="${url}">${url}</a>.</p>\n</body>\n</html>\n`,
+  )
+  console.log(`  redirige   ${desde}  →  ${hacia}`)
+}
+
 // llms.txt: resumen del sitio para asistentes de IA, armado con los mismos datos.
 const { llmsTxt } = await import(pathToFileURL(path.join(root, 'scripts', 'llms.js')).href)
 await fs.writeFile(path.join(distDir, 'llms.txt'), llmsTxt())

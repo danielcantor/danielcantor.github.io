@@ -1,6 +1,7 @@
 import { trabajos } from './data/trabajos.js'
 import { servicios } from './data/servicios.js'
-import { LANGS, homePath, trabajoPath, servicioPath } from './i18n/paths.js'
+import { guias } from './data/guias.js'
+import { LANGS, homePath, trabajoPath, servicioPath, guiaPath } from './i18n/paths.js'
 
 // "/trabajos/x/" → "trabajos/x/index.html"
 const fileFor = (path) => `${path.slice(1)}index.html`
@@ -10,7 +11,8 @@ const comunes = ['src/i18n/ui.js', 'src/config/site.js', 'src/components/Navbar.
 const fuentes = {
   home: [...comunes, 'src/pages/Home.jsx', 'src/components', 'src/data'],
   servicio: [...comunes, 'src/pages/Servicio.jsx', 'src/data/landings.js', 'src/data/servicios.js', 'src/data/proceso.js'],
-  trabajo: [...comunes, 'src/pages/Proyecto.jsx', 'src/data/trabajos.js', 'public/img/trabajos'],
+  trabajo: [...comunes, 'src/pages/Proyecto.jsx', 'src/data/trabajos.js', 'src/data/guias.js', 'public/img/trabajos'],
+  guia: [...comunes, 'src/pages/Guia.jsx', 'src/data/guias.js'],
 }
 
 const alternates = (pathFor) => Object.fromEntries(LANGS.map((lang) => [lang, pathFor(lang)]))
@@ -40,6 +42,15 @@ export const prerenderRoutes = [
       fuentes: fuentes.trabajo,
     })),
   ]),
+  // Guías: solo en español.
+  ...guias.map((g) => ({
+    path: guiaPath(g.slug),
+    file: fileFor(guiaPath(g.slug)),
+    sitemap: true,
+    priority: '0.8',
+    alternates: { es: guiaPath(g.slug) },
+    fuentes: fuentes.guia,
+  })),
   // GitHub Pages sirve 404.html con estado 404 para cualquier ruta desconocida.
   { path: '/404', file: '404.html', sitemap: false },
 ]

@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import Proyecto from './pages/Proyecto.jsx'
 import Servicio from './pages/Servicio.jsx'
+import Guia from './pages/Guia.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // El español va en la raíz y el inglés bajo /en/. Las páginas toman el idioma de la URL.
@@ -13,6 +14,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="trabajos/:slug" element={<Proyecto />} />
         <Route path="servicios/:slug" element={<Servicio />} />
+        <Route path="guias/:slug" element={<Guia />} />
         <Route path="en">
           <Route index element={<Home />} />
           <Route path="work/:slug" element={<Proyecto />} />

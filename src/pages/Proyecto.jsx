@@ -7,11 +7,12 @@ import ProcesoPaso from '../components/ProcesoPaso.jsx'
 import WhatsAppButton from '../components/WhatsAppButton.jsx'
 import Acento from '../components/Acento.jsx'
 import { getTrabajos } from '../data/trabajos.js'
+import { guiaDeTrabajo } from '../data/guias.js'
 import { contactoHref } from '../data/navegacion.js'
 import { site, absoluteUrl } from '../config/site.js'
 import { persona, sitio, migas } from '../data/schema.js'
 import { fechaModificacion } from '../lib/fechas.js'
-import { useLang, homePath, sectionHref, trabajoPath } from '../i18n/index.js'
+import { useLang, homePath, sectionHref, trabajoPath, guiaPath } from '../i18n/index.js'
 import { ui } from '../i18n/ui.js'
 import { trackEvent } from '../lib/analytics.js'
 import NotFound from './NotFound.jsx'
@@ -112,6 +113,8 @@ export default function Proyecto() {
   const trabajo = trabajos.find((item) => item.slug === slug)
   if (!trabajo) return <NotFound />
 
+  // Las guías están solo en español.
+  const guia = lang === 'es' ? guiaDeTrabajo(trabajo.slug) : undefined
   const index = trabajos.indexOf(trabajo)
   const siguiente = trabajos[(index + 1) % trabajos.length]
   // Las secciones se numeran en el orden en que aparecen: algunas dependen de los datos del caso.
@@ -321,6 +324,14 @@ export default function Proyecto() {
             <p className="text-sm text-muted">
               {t.aviso}
             </p>
+            {guia && (
+              <p className="text-[0.9375rem]">
+                <span className="text-muted">Guía relacionada: </span>
+                <Link to={guiaPath(guia.slug)} className="font-semibold text-accent-text underline-offset-4 hover:underline">
+                  {guia.seoTitle} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            )}
           </SectionHeading>
         </section>
       </article>
