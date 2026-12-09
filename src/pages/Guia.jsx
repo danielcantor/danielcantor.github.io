@@ -75,7 +75,7 @@ function Bloque({ bloque }) {
         <table>
           <thead>
             <tr>
-              <td>{vacia}</td>
+              {vacia ? <th scope="col">{vacia}</th> : <td />}
               {columnas.map((c) => <th key={c} scope="col">{c}</th>)}
             </tr>
           </thead>
