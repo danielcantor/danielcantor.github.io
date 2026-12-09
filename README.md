@@ -66,7 +66,7 @@ Mientras tenga `ejemplo: true`, muestra un aviso, lleva `noindex` y no entra al 
 - [ ] (Opcional) Logo en SVG.
 
 **Google**
-- [ ] Google Search Console: agregar la propiedad de dominio `danielcantor.com.ar` (verificación por registro TXT en el DNS).
+- [x] Google Search Console: agregar la propiedad de dominio `danielcantor.com.ar` (verificación por registro TXT en el DNS).
 - [ ] Enviar `https://danielcantor.com.ar/sitemap.xml` en Search Console.
 - [ ] Revisar los datos estructurados con la Prueba de resultados enriquecidos de Google.
 - [ ] (Opcional) Perfil de empresa en Google para aparecer en Maps.
