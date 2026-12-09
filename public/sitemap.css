@@ -1,0 +1,118 @@
+/* Presentación legible de sitemap.xml en el navegador. Los buscadores la ignoran.
+   Es CSS y no XSL porque Chrome dejó de aplicar XSLT desde la versión 158 (noviembre de 2026). */
+@namespace xhtml url(http://www.w3.org/1999/xhtml);
+
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#f4f3ef, #0a1024);
+  --card: light-dark(#ffffff, #131b38);
+  --ink: light-dark(#0f1b3d, #eeece6);
+  --muted: light-dark(#575f75, #a3abc2);
+  --line: light-dark(#d9d6cc, #3a4260);
+  --accent: light-dark(#a9471a, #f2a65a);
+  display: block;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+urlset {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 16px 64px;
+}
+
+urlset::before {
+  content: 'Sitemap';
+  display: block;
+  margin-bottom: 24px;
+  font: 400 clamp(36px, 6vw, 56px) / 1.05 'Instrument Serif', Georgia, serif;
+}
+
+
+url {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 2px 24px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: var(--card);
+  padding: 14px 16px;
+}
+
+url:first-of-type {
+  border-radius: 12px 12px 0 0;
+}
+
+url:last-of-type {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
+}
+
+loc {
+  grid-column: 1;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+xhtml|link {
+  display: block;
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+xhtml|link::before {
+  content: attr(hreflang);
+  display: inline-block;
+  min-width: 2.2em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+xhtml|link::after {
+  content: attr(href);
+}
+
+xhtml|link[hreflang='x-default'] {
+  display: none;
+}
+
+lastmod,
+priority {
+  grid-row: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+lastmod {
+  grid-column: 2;
+}
+
+priority {
+  grid-column: 3;
+}
+
+lastmod::before {
+  content: 'Modificada ';
+}
+
+priority::before {
+  content: 'Prioridad ';
+}
+
+@media (max-width: 640px) {
+  url {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  lastmod,
+  priority {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}
