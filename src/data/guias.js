@@ -5,7 +5,10 @@
 // Los links que empiezan con / son internos.
 //
 // Tipos de bloque: { p }, { ul: [...] }, { ol: [...] }, { codigo, lenguaje },
-// { nota: { titulo, texto } } y { tabla: { columnas: [...], filas: [[...], ...] } }.
+// { nota: { titulo, texto } } y { tabla: { titulo, columnas: [...], filas: [[...], ...] } }.
+//
+// `trabajo` (slug de un caso) y `servicio` (id de servicio) son opcionales: la guía los enlaza
+// y aparece en la página de ese caso y de ese servicio. `cta` es el cierre de la página.
 
 export const guias = [
   {
@@ -22,6 +25,11 @@ export const guias = [
     // Caso y servicio relacionados (slug del caso e id del servicio).
     trabajo: 'calculadora-cuotas-mercado-pago',
     servicio: 'ecommerce',
+    cta: {
+      titulo: '¿Querés las cuotas a la vista en tu tienda?',
+      bajada: 'Contame cómo vendés hoy y te digo qué opción te conviene. El diagnóstico es gratis.',
+      whatsapp: 'Hola Daniel, leí tu guía de cuotas de Mercado Pago en WooCommerce y quería hacerte una consulta.',
+    },
     secciones: [
       {
         id: 'respuesta-corta',
@@ -213,6 +221,7 @@ function mostrar_cuotas_mercado_pago() {
         bloques: [
           {
             tabla: {
+              titulo: 'Comparación de las tres opciones',
               columnas: ['', 'Plugin de terceros', 'Fragmento de código', 'Plugin a medida'],
               filas: [
                 ['Tiempo para tenerlo', 'Una tarde', 'Una o dos horas', 'Una a tres semanas'],
@@ -264,9 +273,251 @@ function mostrar_cuotas_mercado_pago() {
       },
     ],
   },
+  {
+    slug: 'seo-local-pymes',
+    seoTitle: 'SEO local: cómo aparecer en Google Maps',
+    seoDescription:
+      'Guía de SEO local para pymes: cómo armar el Perfil de Empresa en Google, conseguir reseñas reales y preparar tu sitio para aparecer cuando te buscan cerca.',
+    corto: 'SEO local para pymes',
+    categoria: 'SEO · SEO local',
+    h1: ['SEO local: cómo aparecer en Google Maps ', 'cuando te buscan cerca'],
+    bajada:
+      'Cuando alguien busca “contador en Palermo” o “plomero cerca”, Google muestra primero un mapa con tres negocios. Te explico cómo decide cuáles, y los cinco pasos para que el tuyo tenga chances de estar ahí.',
+    publicado: '2026-12-09',
+    servicio: 'seo',
+    cta: {
+      titulo: '¿Vemos cómo te encuentra Google en tu zona?',
+      bajada: 'Reviso tu Perfil de Empresa, tus reseñas y tu sitio, y te digo qué cambiar primero. El diagnóstico es gratis.',
+      whatsapp: 'Hola Daniel, leí tu guía de SEO local y quería hacerte una consulta sobre mi negocio.',
+    },
+    secciones: [
+      {
+        id: 'respuesta-corta',
+        titulo: 'La respuesta corta',
+        bloques: [
+          {
+            p: 'Para las búsquedas con intención local, Google ordena los negocios según tres criterios: **relevancia** (qué tan bien coincide tu negocio con lo que se busca), **distancia** (qué tan cerca estás) y **prominencia** (qué tan conocido y bien valorado sos). La distancia no la podés cambiar; las otras dos, sí. Los cinco pasos:',
+          },
+          {
+            ol: [
+              '**Crear y verificar tu Perfil de Empresa en Google**, con el nombre real de tu negocio.',
+              '**Completarlo a fondo:** la categoría correcta, horarios, servicios, fotos y el link a tu sitio.',
+              '**Conseguir reseñas reales** de forma constante y responderlas todas.',
+              '**Usar los mismos datos en todos lados:** nombre, dirección y teléfono idénticos en el sitio, las redes y los directorios.',
+              '**Preparar tu sitio:** una página por servicio, tu zona bien clara y datos estructurados.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'como-decide',
+        titulo: 'Cómo decide Google qué negocios mostrar',
+        bloques: [
+          {
+            p: 'Google lo explica en [su página de ayuda sobre el ranking local](https://support.google.com/business/answer/7091):',
+          },
+          {
+            ul: [
+              '**Relevancia:** si tu perfil describe bien lo que hacés. Acá pesan la categoría, los servicios y la descripción.',
+              '**Distancia:** qué tan lejos estás de quien busca, o de la zona que nombra en la búsqueda.',
+              '**Prominencia:** qué tan conocido es tu negocio, dentro y fuera de Google. Cuentan la cantidad y la calidad de las reseñas, los links a tu sitio y que tu negocio aparezca mencionado en otros lugares.',
+            ],
+          },
+          {
+            p: 'La misma página aclara que no se puede pagar para mejorar el ranking local. Los anuncios de Google Ads pueden aparecer arriba del mapa, pero marcados como patrocinados: no cambian tu posición en los resultados normales.',
+          },
+          {
+            nota: {
+              titulo: 'Por qué también importa para la IA',
+              texto:
+                'Cuando alguien le pregunta a un asistente de IA por “un buen contador en Córdoba”, la respuesta suele salir de los mismos datos: perfiles de negocio, reseñas y sitios. Un perfil completo y con reseñas te sirve en Google y en esas respuestas.',
+            },
+          },
+        ],
+      },
+      {
+        id: 'perfil',
+        titulo: 'Paso 1: el Perfil de Empresa en Google',
+        bloques: [
+          {
+            p: 'El Perfil de Empresa (antes Google My Business) es la ficha de tu negocio en Google Maps y en el buscador. Se crea gratis desde [business.google.com](https://business.google.com/). Si tu negocio ya aparece en Maps porque lo cargó otra persona, podés reclamarlo en lugar de crear uno nuevo.',
+          },
+          {
+            ul: [
+              '**El nombre tiene que ser el real**, el que usás en tu cartel, tus facturas y tus redes. Agregarle palabras clave (“Estudio Pérez Contadores Palermo Monotributo”) va contra [las reglas de Google](https://support.google.com/business/answer/3038177) y puede terminar en la suspensión del perfil.',
+              '**Si atendés en tu local**, cargá la dirección exacta. **Si vas a domicilio o trabajás de forma remota**, podés ocultarla y definir las zonas donde das servicio.',
+              '**La verificación** confirma que el negocio es tuyo. Google elige el método según el caso; hoy suele pedir un video corto que muestre el lugar o las herramientas de trabajo. Hasta que no está verificado, el perfil no aparece completo.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'completar',
+        titulo: 'Paso 2: completarlo a fondo',
+        bloques: [
+          {
+            p: 'Un perfil a medio hacer compite en desventaja. Revisá cada sección:',
+          },
+          {
+            ul: [
+              '**Categoría principal:** es el dato que más pesa en la relevancia. Elegí la que describe lo que sos (“Contador”, “Peluquería”, “Diseñador de sitios web”), no lo que te gustaría vender. Las secundarias suman servicios complementarios.',
+              '**Servicios o productos:** cargalos con el nombre con que los busca la gente, con una descripción corta y, si podés, el precio.',
+              '**Horarios:** incluí los feriados. Que alguien llegue y encuentre cerrado termina en una mala reseña.',
+              '**Descripción:** qué hacés, para quién y en qué zona, en lenguaje simple. Sin listas de palabras clave.',
+              '**Fotos reales:** el frente, el interior, el equipo y los trabajos terminados. Las fotos de stock no generan confianza.',
+              '**Link al sitio:** que apunte a la página más útil. Si querés medir las visitas que llegan desde el perfil, agregale parámetros UTM al link (por ejemplo, `utm_source=google` y `utm_campaign=perfil-empresa`) y las vas a ver separadas en Google Analytics.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'resenas',
+        titulo: 'Paso 3: reseñas reales y respondidas',
+        bloques: [
+          {
+            p: 'Las reseñas son la parte más visible de la prominencia: la cantidad, qué tan recientes son y qué dicen. Lo que mejor funciona es pedirlas siempre, como parte del trabajo:',
+          },
+          {
+            ul: [
+              '**Pedila en el momento justo:** cuando entregás el trabajo o el cliente te agradece. Más tarde, la mayoría se olvida.',
+              '**Mandá el link directo:** en el Perfil de Empresa hay una opción para compartir un link que abre el formulario de reseña. Ahorrale al cliente tener que buscarte.',
+              '**Pedíselas a todos tus clientes**, no solo a los que sabés que quedaron contentos.',
+              '**Respondé todas**, también las negativas: agradecé, explicá sin pelear y ofrecé resolverlo por privado. Quien lee tu perfil mira más cómo respondés que la crítica en sí.',
+            ],
+          },
+          {
+            nota: {
+              titulo: 'Lo que no se puede hacer',
+              texto:
+                'Google prohíbe ofrecer descuentos, regalos o cualquier beneficio a cambio de una reseña, y también comprarlas o escribirlas vos. Está en su [política de interacción falsa](https://support.google.com/contributionpolicy/answer/7400114): las reseñas se pueden borrar y el perfil puede quedar restringido, con un aviso visible para tus clientes.',
+            },
+          },
+        ],
+      },
+      {
+        id: 'datos',
+        titulo: 'Paso 4: los mismos datos en todos lados',
+        bloques: [
+          {
+            p: 'Google cruza la información de tu negocio con lo que encuentra en otros sitios. Si en tu web figura un teléfono, en Instagram otro y en un directorio una dirección vieja, le cuesta confirmar cuál es el correcto. Escribí el **nombre, la dirección y el teléfono** exactamente igual en:',
+          },
+          {
+            ul: [
+              'Tu sitio web (en el pie de página y en la página de contacto).',
+              'Instagram, Facebook, LinkedIn y WhatsApp Business.',
+              'Los directorios y cámaras de tu rubro, y las plataformas donde vendés o te contratan.',
+              '**Bing Places**, que puede importar tu perfil de Google en pocos minutos. Bing alimenta a Copilot y a otros buscadores, así que es un paso corto que vale la pena.',
+              '**Apple Business Connect**, para aparecer bien en Apple Maps, que usan muchos clientes con iPhone.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'sitio',
+        titulo: 'Paso 5: un sitio preparado para tu zona',
+        bloques: [
+          {
+            p: 'El perfil y el sitio se potencian entre sí: Google usa tu sitio para entender qué hacés y dónde. Lo básico:',
+          },
+          {
+            ul: [
+              '**Una página por servicio**, con el nombre del servicio en el título y una explicación real, no un párrafo genérico.',
+              '**Tu zona clara:** en qué barrio o ciudad estás y qué zonas cubrís, dicho de forma natural en el texto.',
+              '**Nombre, dirección y teléfono visibles** en el pie de todas las páginas, iguales a los del perfil.',
+              '**Datos estructurados** de tipo `LocalBusiness` (o uno más específico, como `ProfessionalService` o `Dentist`), que le confirman a Google tu dirección, tus horarios y tu rubro.',
+              '**Rápido y cómodo en el celular**, que es desde donde se hace la mayoría de las búsquedas locales.',
+            ],
+          },
+          {
+            nota: {
+              titulo: 'Cuidado con las páginas por barrio',
+              texto:
+                'Crear decenas de páginas casi iguales cambiando solo el nombre del barrio (“Plomero en Belgrano”, “Plomero en Núñez”…) es lo que Google llama páginas puerta, y figura en sus [políticas contra el spam](https://developers.google.com/search/docs/essentials/spam-policies). Hacé páginas por zona solo si tenés algo propio que decir de cada una: trabajos hechos ahí, una sucursal o condiciones distintas.',
+            },
+          },
+        ],
+      },
+      {
+        id: 'medir',
+        titulo: 'Cómo medir si funciona',
+        bloques: [
+          {
+            ul: [
+              '**Rendimiento del Perfil de Empresa:** cuántas veces apareciste, con qué búsquedas, y cuántas llamadas, pedidos de cómo llegar y clics al sitio generaste.',
+              '**Google Analytics:** las visitas que llegan desde el perfil, gracias a los parámetros UTM del link.',
+              '**Search Console:** las búsquedas que incluyen tu barrio o tu ciudad, y en qué posición aparece tu sitio.',
+            ],
+          },
+          {
+            p: 'Los cambios en el perfil se notan en semanas; las reseñas y la prominencia se construyen en meses. Compará siempre contra el mismo período anterior, porque muchos rubros tienen temporada.',
+          },
+        ],
+      },
+      {
+        id: 'rutina',
+        titulo: 'Qué hacer una vez y qué hacer siempre',
+        bloques: [
+          {
+            tabla: {
+              titulo: 'Tareas de SEO local según su frecuencia',
+              columnas: ['', 'Tarea', 'Tiempo aproximado'],
+              filas: [
+                ['Una vez', 'Crear, verificar y completar el Perfil de Empresa', 'Una tarde, más la verificación'],
+                ['Una vez', 'Unificar los datos en el sitio, las redes y los directorios', 'Una o dos tardes'],
+                ['Cada semana', 'Pedir reseñas y responder las nuevas', '15 minutos'],
+                ['Cada mes', 'Subir fotos nuevas y revisar horarios y servicios', '30 minutos'],
+                ['Cada mes', 'Mirar el rendimiento del perfil y de Search Console', '30 minutos'],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: 'errores',
+        titulo: 'Errores comunes',
+        bloques: [
+          {
+            ul: [
+              'Agregarle palabras clave al nombre del negocio.',
+              'Tener dos perfiles para el mismo negocio, por ejemplo uno viejo que nunca se cerró.',
+              'Elegir una categoría principal demasiado general.',
+              'Dejar reseñas sin responder, sobre todo las negativas.',
+              'Cambiar de teléfono o de dirección y no actualizarlo en todos lados.',
+              'Ofrecer un descuento a cambio de reseñas.',
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        pregunta: '¿Cuánto tarda en verse el resultado del SEO local?',
+        respuesta:
+          'Los cambios en el Perfil de Empresa suelen notarse en algunas semanas. Ganar posiciones frente a competidores con más reseñas y más antigüedad lleva meses, y depende de cuántos negocios de tu rubro hay en tu zona.',
+      },
+      {
+        pregunta: '¿Puedo aparecer en Google Maps si no tengo local a la calle?',
+        respuesta:
+          'Sí. Si atendés a domicilio o de forma remota, podés ocultar tu dirección en el Perfil de Empresa y definir las zonas donde das servicio.',
+      },
+      {
+        pregunta: '¿Puedo borrar una reseña negativa?',
+        respuesta:
+          'Solo podés reportarla si incumple las políticas de Google, por ejemplo si es falsa, ofensiva o no corresponde a tu negocio. Si es la opinión real de un cliente, lo mejor es responderla con calma y ofrecer una solución.',
+      },
+      {
+        pregunta: '¿Pagar Google Ads mejora mi posición en el mapa?',
+        respuesta:
+          'No. Los anuncios aparecen marcados como patrocinados, pero no cambian tu posición en los resultados normales. Google aclara que no se puede pagar para mejorar el ranking local.',
+      },
+    ],
+  },
 ]
 
 export const getGuia = (slug) => guias.find((g) => g.slug === slug)
+
+// Guías de un servicio (por id), para enlazarlas desde su landing.
+export const guiasDeServicio = (idServicio) => guias.filter((g) => g.servicio === idServicio)
 
 // Guía relacionada con un caso de trabajo, si la hay.
 export const guiaDeTrabajo = (slugTrabajo) => guias.find((g) => g.trabajo === slugTrabajo)

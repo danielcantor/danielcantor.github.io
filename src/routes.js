@@ -10,7 +10,7 @@ const fileFor = (path) => `${path.slice(1)}index.html`
 const comunes = ['src/i18n/ui.js', 'src/config/site.js', 'src/components/Navbar.jsx', 'src/components/Footer.jsx', 'src/components/Contacto.jsx']
 const fuentes = {
   home: [...comunes, 'src/pages/Home.jsx', 'src/components', 'src/data'],
-  servicio: [...comunes, 'src/pages/Servicio.jsx', 'src/data/landings.js', 'src/data/servicios.js', 'src/data/proceso.js'],
+  servicio: [...comunes, 'src/pages/Servicio.jsx', 'src/data/landings.js', 'src/data/servicios.js', 'src/data/proceso.js', 'src/data/guias.js'],
   trabajo: [...comunes, 'src/pages/Proyecto.jsx', 'src/data/trabajos.js', 'src/data/guias.js', 'public/img/trabajos'],
   guia: [...comunes, 'src/pages/Guia.jsx', 'src/data/guias.js'],
 }

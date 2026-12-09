@@ -25,7 +25,6 @@ export const ui = {
     },
     nav: {
       inicio: 'Daniel Cantor, ir al inicio',
-      bajada: 'Estudio de diseño y desarrollo web — Buenos Aires',
       principal: 'Principal',
       hablemos: 'Hablemos',
       menu: 'Menú',
@@ -206,7 +205,6 @@ export const ui = {
     },
     nav: {
       inicio: 'Daniel Cantor, go to home page',
-      bajada: 'Web design & development studio — working remotely',
       principal: 'Main',
       hablemos: "Let's talk",
       menu: 'Menu',
