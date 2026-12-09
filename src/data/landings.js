@@ -10,7 +10,7 @@ const landingsEs = {
   'sitios-web': {
     seoTitle: 'Diseño web para pymes en Buenos Aires',
     seoDescription:
-      'Creación de sitios web a medida para pymes y profesionales de Buenos Aires: rápidos, fáciles de editar y pensados para traer consultas. Diagnóstico gratis y presupuesto cerrado.',
+      'Sitios web a medida para pymes y profesionales de Buenos Aires: rápidos, fáciles de editar y pensados para traer consultas. Diagnóstico gratis y precio cerrado.',
     eyebrow: 'Creación de sitios web',
     h1: ['Diseño web para pymes que necesitan ', 'más consultas'],
     bajada:
@@ -98,7 +98,7 @@ const landingsEs = {
   ecommerce: {
     seoTitle: 'Asesoría e-commerce para tiendas online',
     seoDescription:
-      'Asesoría e-commerce para pymes: auditoría de tu tienda, elección de plataforma (Tiendanube, Shopify o WooCommerce), fichas de producto, checkout y un plan priorizado para vender más.',
+      'Asesoría e-commerce para pymes: auditoría de tu tienda, plataforma (Tiendanube, Shopify o WooCommerce), fichas, checkout y un plan priorizado para vender más.',
     eyebrow: 'Asesoría de e-commerce',
     h1: ['Tu tienda online tiene visitas. ', 'Hagamos que venda.'],
     bajada:
@@ -186,7 +186,7 @@ const landingsEs = {
   seo: {
     seoTitle: 'Consultoría SEO y posicionamiento web para pymes',
     seoDescription:
-      'Posicionamiento web para pymes de Buenos Aires: auditoría SEO, palabras clave, optimización on-page, SEO local y reportes mensuales para conseguir clientes desde Google.',
+      'Posicionamiento web para pymes de Buenos Aires: auditoría SEO, palabras clave, optimización on-page, SEO local y reportes mensuales para traer clientes.',
     eyebrow: 'Optimización SEO',
     h1: ['Que te encuentren en Google cuando ', 'buscan lo que hacés'],
     bajada:
@@ -365,7 +365,7 @@ const landingsEn = {
   ecommerce: {
     seoTitle: 'E-commerce consulting for online stores',
     seoDescription:
-      'E-commerce consulting for small businesses: a full store audit, platform choice (Shopify or WooCommerce), product pages, checkout and a prioritized plan to sell more.',
+      'E-commerce consulting for small businesses: store audit, platform choice (Shopify or WooCommerce), product pages, checkout and a prioritized plan to sell more.',
     eyebrow: 'E-commerce consulting',
     h1: ['Your online store gets traffic. ', 'Let’s make it sell.'],
     bajada:

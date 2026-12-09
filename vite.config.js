@@ -3,6 +3,8 @@ import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { prerenderRoutes } from './src/routes.js'
+import { fechasPorRuta } from './scripts/fechas.js'
 
 // En `vite preview` imitamos a GitHub Pages: las rutas desconocidas
 // devuelven dist/404.html con estado 404 en lugar de index.html.
@@ -30,6 +32,10 @@ export default defineConfig(({ isPreview }) => ({
   base: '/',
   appType: isPreview ? 'mpa' : 'spa',
   plugins: [react(), tailwindcss(), githubPages404()],
+  // Fecha de última modificación de cada página (según git), para el dateModified del JSON-LD.
+  define: {
+    __FECHAS__: JSON.stringify(fechasPorRuta(prerenderRoutes)),
+  },
   ssr: {
     // react-helmet-async se publica como CommonJS: lo empaquetamos en el build SSR.
     noExternal: ['react-helmet-async'],

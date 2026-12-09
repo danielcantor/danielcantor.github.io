@@ -52,5 +52,18 @@ for await (const file of walk(srcDir)) {
       console.log(`    + ${path.basename(variant)}`)
     }
   }
+
+  // Las portadas (*-portada) generan además la imagen para compartir en redes: JPG 1200×630
+  // (LinkedIn y algunas versiones de WhatsApp no muestran WebP). Va en `og` en trabajos.js.
+  if (/-portada$/.test(path.parse(file).name)) {
+    const og = dest.replace(/-portada\.webp$/, '-og.jpg')
+    await sharp(file)
+      .rotate()
+      .resize(1200, 630, { fit: 'cover' })
+      .flatten({ background: '#ffffff' })
+      .jpeg({ quality: 82, progressive: true, mozjpeg: true })
+      .toFile(og)
+    console.log(`    + ${path.basename(og)}`)
+  }
 }
 console.log(`${count} imagen(es) optimizada(s). Usá el ancho y alto que figuran arriba en width/height.`)

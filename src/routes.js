@@ -5,20 +5,30 @@ import { LANGS, homePath, trabajoPath, servicioPath } from './i18n/paths.js'
 // "/trabajos/x/" → "trabajos/x/index.html"
 const fileFor = (path) => `${path.slice(1)}index.html`
 
+// Archivos de los que sale el contenido de cada tipo de página: su último commit es el `lastmod`.
+const comunes = ['src/i18n/ui.js', 'src/config/site.js', 'src/components/Navbar.jsx', 'src/components/Footer.jsx', 'src/components/Contacto.jsx']
+const fuentes = {
+  home: [...comunes, 'src/pages/Home.jsx', 'src/components', 'src/data'],
+  servicio: [...comunes, 'src/pages/Servicio.jsx', 'src/data/landings.js', 'src/data/servicios.js', 'src/data/proceso.js'],
+  trabajo: [...comunes, 'src/pages/Proyecto.jsx', 'src/data/trabajos.js', 'public/img/trabajos'],
+}
+
 const alternates = (pathFor) => Object.fromEntries(LANGS.map((lang) => [lang, pathFor(lang)]))
 
 // Rutas que se generan como HTML estático en el build, en español y en inglés.
 // `file` es el archivo de salida dentro de dist/; `sitemap` indica si va en sitemap.xml;
-// `alternates` son las versiones de la misma página en cada idioma (para hreflang).
+// `alternates` son las versiones de la misma página en cada idioma (para hreflang);
+// `fuentes`, los archivos de los que sale su contenido (para la fecha de modificación).
 export const prerenderRoutes = [
   ...LANGS.flatMap((lang) => [
-    { path: homePath(lang), file: fileFor(homePath(lang)), sitemap: true, priority: '1.0', alternates: alternates(homePath) },
+    { path: homePath(lang), file: fileFor(homePath(lang)), sitemap: true, priority: '1.0', alternates: alternates(homePath), fuentes: fuentes.home },
     ...servicios[lang].map((s) => ({
       path: servicioPath(s.slugs, lang),
       file: fileFor(servicioPath(s.slugs, lang)),
       sitemap: true,
       priority: '0.9',
       alternates: alternates((l) => servicioPath(s.slugs, l)),
+      fuentes: fuentes.servicio,
     })),
     ...trabajos.map((t) => ({
       path: trabajoPath(t.slug, lang),
@@ -27,6 +37,7 @@ export const prerenderRoutes = [
       sitemap: !t.ejemplo,
       priority: '0.7',
       alternates: alternates((l) => trabajoPath(t.slug, l)),
+      fuentes: fuentes.trabajo,
     })),
   ]),
   // GitHub Pages sirve 404.html con estado 404 para cualquier ruta desconocida.

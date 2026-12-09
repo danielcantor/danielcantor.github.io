@@ -1,8 +1,9 @@
 import { site, absoluteUrl } from '../config/site.js'
-import { homePath, sectionHref, servicioPath } from '../i18n/paths.js'
+import { homePath, servicioPath } from '../i18n/paths.js'
 import { ui } from '../i18n/ui.js'
 import { servicios } from './servicios.js'
 import { faq } from './faq.js'
+import { sobreMi } from './sobreMi.js'
 
 const sameAs = Object.values(site.social).filter(Boolean)
 
@@ -32,8 +33,13 @@ export const persona = (lang = 'es') => ({
   name: site.name,
   url: absoluteUrl(homePath(lang)),
   jobTitle: textos[lang].jobTitle,
+  description: sobreMi[lang].parrafos[0],
+  ...(site.photo && { image: absoluteUrl(site.photo) }),
   email: site.email,
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'AR' },
+  worksFor: { '@id': `${site.url}/#negocio` },
+  knowsAbout: [...textos[lang].knowsAbout, 'E-commerce', 'SEO', ...sobreMi.herramientas],
+  knowsLanguage: ['es', 'en'],
   sameAs,
 })
 
@@ -89,6 +95,18 @@ export const faqPage = (lang = 'es', preguntas = faq[lang]) => ({
   })),
 })
 
+// Migas de pan para buscadores: Inicio → página. El paso intermedio que se ve en la página
+// (Servicios o Trabajos) es una sección de la home (/#servicios), no una URL propia,
+// y Google ignora lo que va después del #: repetiría la home.
+export const migas = (lang, nombre, url) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ui[lang].servicio.inicio, item: absoluteUrl(homePath(lang)) },
+    { '@type': 'ListItem', position: 2, name: nombre, item: url },
+  ],
+})
+
 // Landing de un servicio: el servicio en sí (ofrecido por el negocio) y sus migas de pan.
 export const servicioSchema = (servicio, lang = 'es') => {
   const t = ui[lang].servicio
@@ -114,14 +132,6 @@ export const servicioSchema = (servicio, lang = 'es') => {
         })),
       },
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t.inicio, item: absoluteUrl(homePath(lang)) },
-        { '@type': 'ListItem', position: 2, name: t.servicios, item: absoluteUrl(sectionHref(lang, 'servicios')) },
-        { '@type': 'ListItem', position: 3, name: servicio.titulo, item: url },
-      ],
-    },
+    migas(lang, servicio.titulo, url),
   ]
 }
