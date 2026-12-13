@@ -11,7 +11,7 @@ export const ui = {
     nuevaPestana: ' (se abre en una pestaña nueva)',
     saltar: 'Saltar al contenido',
     seo: {
-      homeTitle: 'Diseño web en Buenos Aires para pymes',
+      homeTitle: 'Diseño web y SEO para pymes en Buenos Aires',
       description:
         'Diseño web en Buenos Aires: creación de sitios web para pymes, asesoría e-commerce y consultoría SEO para mejorar tu posicionamiento web.',
       imageAlt: 'Daniel Cantor: diseño web, e-commerce y SEO para pymes en Buenos Aires',
@@ -50,6 +50,8 @@ export const ui = {
       bajada:
         'Diseño, desarrollo y SEO para pymes que hoy reciben visitas pero pocas consultas. Del diagnóstico a que tus clientes te encuentren en Google.',
       nota: 'Sin compromiso · respuesta en 24 h hábiles',
+      whatsapp: 'Consultame por WhatsApp',
+      servicios: '¿Qué necesitás?',
     },
     trabajos: {
       verCaso: 'Ver caso ↗',
@@ -230,6 +232,9 @@ export const ui = {
       bajada:
         'Design, development and SEO for businesses that get visitors but not enough leads. From a free audit to customers finding you on Google.',
       nota: 'No commitment · reply within 1 business day',
+      // Sin WhatsApp en inglés: el contacto directo es por email.
+      whatsapp: null,
+      servicios: 'What do you need?',
     },
     trabajos: {
       verCaso: 'View case ↗',

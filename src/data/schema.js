@@ -54,6 +54,15 @@ export const professionalService = (lang = 'es') => ({
   image: absoluteUrl(site.defaultImage),
   email: site.email,
   telephone: site.phoneDisplay,
+  // Canal de consultas: el mismo número que usa el botón de WhatsApp.
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: site.phoneDisplay,
+    email: site.email,
+    url: absoluteUrl(`${homePath(lang)}#contacto`),
+    availableLanguage: ['es', 'en'],
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: site.city,
@@ -122,7 +131,14 @@ export const servicioSchema = (servicio, lang = 'es') => {
       url,
       inLanguage: ui[lang].htmlLang,
       provider: { '@id': `${site.url}/#negocio` },
-      areaServed: lang === 'en' ? { '@type': 'Country', name: 'United States' } : { '@type': 'Country', name: 'Argentina' },
+      // En español, la ciudad primero: las búsquedas que traen consultas son locales ("consultor seo", "diseño web para pymes").
+      areaServed:
+        lang === 'en'
+          ? { '@type': 'Country', name: 'United States' }
+          : [
+              { '@type': 'City', name: site.city },
+              { '@type': 'Country', name: 'Argentina' },
+            ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: t.incluye,
