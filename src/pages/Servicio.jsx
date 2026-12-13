@@ -116,6 +116,17 @@ function Landing({ servicio, lang }) {
             <a href="#contacto" onClick={cta('hero_servicio')} className="btn btn-accent h-14 w-full justify-between px-6.5 sm:w-auto sm:justify-center">
               {ui[lang].cta.diagnostico} <span aria-hidden="true">→</span>
             </a>
+            {/* WhatsApp arriba de todo, con el mensaje que ya nombra el servicio. En inglés el contacto es por email. */}
+            {ui[lang].contacto.whatsapp && (
+              <WhatsAppButton
+                ubicacion="hero_servicio"
+                variante="contorno"
+                message={t.mensajeContacto(servicio.titulo)}
+                className="h-14 w-full justify-center sm:w-auto"
+              >
+                {ui[lang].hero.whatsapp}
+              </WhatsAppButton>
+            )}
             <p className="text-sm text-muted">{ui[lang].hero.nota}</p>
           </div>
         </div>

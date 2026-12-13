@@ -1,9 +1,13 @@
+import { Link } from 'react-router'
 import { trackEvent } from '../lib/analytics.js'
-import { useT } from '../i18n/index.js'
+import { servicios } from '../data/servicios.js'
+import { useLang, useT, servicioPath } from '../i18n/index.js'
 import Acento from './Acento.jsx'
+import WhatsAppButton from './WhatsAppButton.jsx'
 
 export default function Hero() {
   const t = useT()
+  const lang = useLang()
 
   return (
     <section id="inicio" className="mx-auto flex max-w-page flex-col gap-10 px-4 pt-8 pb-10 sm:gap-14 sm:px-6 sm:pt-14 sm:pb-14 lg:px-10 lg:pt-18">
@@ -21,7 +25,7 @@ export default function Hero() {
         <p style={{ '--i': 1 }} className="text-[1.0625rem] leading-[1.45] sm:text-xl lg:col-span-5">
           {t.hero.bajada}
         </p>
-        {/* Mientras este botón se ve, la barra fija de mobile sería redundante. */}
+        {/* Mientras estos botones se ven, la barra fija de mobile sería redundante. */}
         <div data-oculta-barra-cta style={{ '--i': 2 }} className="flex flex-col items-start gap-3 lg:col-span-4">
           <a
             href="#contacto"
@@ -30,8 +34,35 @@ export default function Hero() {
           >
             {t.cta.diagnostico} <span aria-hidden="true">→</span>
           </a>
+          {/* En inglés el contacto directo es por email (ver Contacto), así que no va WhatsApp. */}
+          {t.contacto.whatsapp && (
+            <WhatsAppButton ubicacion="hero" variante="contorno" className="h-14 w-full justify-center sm:w-auto">
+              {t.hero.whatsapp}
+            </WhatsAppButton>
+          )}
           <p className="text-sm text-muted">{t.hero.nota}</p>
         </div>
+        {/* Accesos directos a cada servicio: muchas visitas no bajan hasta la sección de servicios. */}
+        <nav
+          aria-labelledby="hero-servicios"
+          style={{ '--i': 3 }}
+          className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 lg:col-span-12"
+        >
+          <p id="hero-servicios" className="text-sm text-muted">{t.hero.servicios}</p>
+          <ul className="flex flex-wrap gap-2.5">
+            {servicios[lang].map((servicio) => (
+              <li key={servicio.id}>
+                <Link
+                  to={servicioPath(servicio.slugs, lang)}
+                  onClick={() => trackEvent('select_content', { content_type: 'servicio', content_id: servicio.id, ubicacion: 'hero' })}
+                  className="btn btn-outline h-11 px-4.5 text-sm"
+                >
+                  {servicio.titulo} <span aria-hidden="true">&nbsp;→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   )

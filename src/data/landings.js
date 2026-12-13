@@ -10,7 +10,7 @@ const landingsEs = {
   'sitios-web': {
     seoTitle: 'Diseño web para pymes en Buenos Aires',
     seoDescription:
-      'Sitios web a medida para pymes y profesionales de Buenos Aires: rápidos, fáciles de editar y pensados para traer consultas. Diagnóstico gratis y precio cerrado.',
+      'Diseño de páginas web a medida para pymes de Buenos Aires: rápidas, fáciles de editar y pensadas para traer consultas. Diagnóstico gratis y precio cerrado.',
     eyebrow: 'Creación de sitios web',
     h1: ['Diseño web para pymes que necesitan ', 'más consultas'],
     bajada:
@@ -96,9 +96,9 @@ const landingsEs = {
   },
 
   ecommerce: {
-    seoTitle: 'Asesoría e-commerce para tiendas online',
+    seoTitle: 'Asesoría e-commerce para pymes en Argentina',
     seoDescription:
-      'Asesoría e-commerce para pymes: auditoría de tu tienda, plataforma (Tiendanube, Shopify o WooCommerce), fichas, checkout y un plan priorizado para vender más.',
+      'Asesoría e-commerce para pymes de Argentina: auditoría de tu tienda, plataforma (Tiendanube, Shopify o WooCommerce), fichas y checkout para vender más.',
     eyebrow: 'Asesoría de e-commerce',
     h1: ['Tu tienda online tiene visitas. ', 'Hagamos que venda.'],
     bajada:
@@ -184,11 +184,11 @@ const landingsEs = {
   },
 
   seo: {
-    seoTitle: 'Consultoría SEO y posicionamiento web para pymes',
+    seoTitle: 'Consultor SEO y SEO local en Buenos Aires',
     seoDescription:
-      'Posicionamiento web para pymes de Buenos Aires: auditoría SEO, palabras clave, optimización on-page, SEO local y reportes mensuales para traer clientes.',
-    eyebrow: 'Optimización SEO',
-    h1: ['Que te encuentren en Google cuando ', 'buscan lo que hacés'],
+      'Consultor SEO para pymes de Buenos Aires: auditoría, palabras clave, optimización on-page y SEO local para aparecer en Google y en Maps. Diagnóstico gratis.',
+    eyebrow: 'Consultoría SEO y SEO local',
+    h1: ['Consultoría SEO para que te encuentren en Google cuando ', 'buscan lo que hacés'],
     bajada:
       'Posicionamiento web para pymes: auditoría, palabras clave, optimización on-page y SEO local, con un reporte cada mes. Más clientes desde Google, sin depender solo de la publicidad paga.',
     ficha: [
