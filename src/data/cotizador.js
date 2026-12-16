@@ -4,11 +4,11 @@
 //
 // Los precios se cargan en DÓLARES, como un rango { min, max } (si es un precio fijo, min y max iguales).
 // En la página en español se muestran en pesos, con el dólar oficial del día (ver `dolar`).
-// Lo que dice "EJEMPLO" todavía no lo definiste: mientras `preciosDeEjemplo` sea true,
+// Si algún día cargás precios de prueba, poné `preciosDeEjemplo: true`:
 // la página muestra un aviso, no se indexa en Google y queda fuera del sitemap.
 
 export const cotizador = {
-  preciosDeEjemplo: true,
+  preciosDeEjemplo: false,
 
   // Dólar para pasar a pesos: el oficial (precio de venta) del día, de DolarApi.
   // Se lee en el build (scripts/dolar.js) y el navegador lo actualiza cada 3 horas como mucho.
@@ -81,7 +81,7 @@ export const cotizador = {
   // Costos que se repiten y se muestran aparte del total. `null` para sacar alguno.
   // Mantenimiento: en dólares, por mes.
   mantenimiento: {
-    precio: { min: 20, max: 20 }, // EJEMPLO (por mes)
+    precio: { min: 30, max: 30 }, // Por mes.
     es: { nombre: 'Mantenimiento mensual', descripcion: 'Actualizaciones, cambios chicos, copias de seguridad y control de que todo funcione.' },
     en: { nombre: 'Monthly maintenance', descripcion: 'Updates, small changes, backups and making sure everything works.' },
   },
