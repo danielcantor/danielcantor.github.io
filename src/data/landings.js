@@ -26,6 +26,11 @@ const landingsEs = {
       texto: '¿Querés una idea del precio antes de hablar?',
       link: 'Calculá tu presupuesto estimado',
     },
+    // Link a la galería de webs demo (/demos/), al lado del de la calculadora. Solo en español.
+    demos: {
+      texto: 'O mirá',
+      link: 'ejemplos de webs para cada tipo de negocio',
+    },
     sintomas: {
       titulo: ['¿Tu sitio actual ', 'te frena?'],
       items: [

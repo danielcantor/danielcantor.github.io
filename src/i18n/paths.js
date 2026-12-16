@@ -33,3 +33,8 @@ export const guiaPath = (slug) => `/guias/${slug}/`
 
 // Calculadora de presupuesto de diseño web.
 export const cotizadorPath = (lang = 'es') => (lang === 'en' ? '/en/web-design-quote/' : '/presupuesto-diseno-web/')
+
+// Webs demo (solo en español). `tipo` preelige el tipo de sitio en la calculadora.
+export const demosPath = () => '/demos/'
+export const demoPath = (slug) => `/demos/${slug}/`
+export const cotizadorTipoPath = (tipo) => `${cotizadorPath('es')}?tipo=${tipo}`

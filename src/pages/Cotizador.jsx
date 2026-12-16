@@ -1,6 +1,6 @@
 /* global __DOLAR__ */
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import Seo from '../components/Seo.jsx'
 import Acento from '../components/Acento.jsx'
 import WhatsAppButton from '../components/WhatsAppButton.jsx'
@@ -8,7 +8,7 @@ import { cotizador } from '../data/cotizador.js'
 import { servicios } from '../data/servicios.js'
 import { site, absoluteUrl } from '../config/site.js'
 import { sitio, persona, migas } from '../data/schema.js'
-import { useLang, homePath, servicioPath, cotizadorPath } from '../i18n/index.js'
+import { useLang, homePath, servicioPath, cotizadorPath, demosPath } from '../i18n/index.js'
 import { trackEvent } from '../lib/analytics.js'
 
 // Calculadora de presupuesto de diseño web: la persona elige tipo de sitio, páginas y extras,
@@ -317,6 +317,14 @@ export default function Cotizador() {
   const [hosting, setHosting] = useState(false)
   const [rubro, setRubro] = useState('')
   const empezo = useRef(false)
+
+  // ?tipo=landing (por ejemplo, desde una demo) deja ese tipo de sitio ya elegido.
+  // Se lee después de cargar, porque el HTML prerenderizado no trae la query.
+  const { search } = useLocation()
+  useEffect(() => {
+    const pedido = new URLSearchParams(search).get('tipo')
+    if (cotizador.tipos.some((x) => x.id === pedido)) setTipoId(pedido)
+  }, [search])
   const resumenRef = useRef(null)
 
   // Evento único por visita: alguien empezó a usar la calculadora.
@@ -432,7 +440,24 @@ export default function Cotizador() {
 
       <div className="mx-auto grid max-w-page gap-x-6 gap-y-12 px-4 pb-24 sm:px-6 sm:pb-32 lg:grid-cols-12 lg:px-10">
         <form onSubmit={(e) => e.preventDefault()} aria-label={t.form} data-clarity-mask="true" className="flex flex-col gap-12 lg:col-span-7">
-          <Grupo numero={n()} titulo={t.tipo}>
+          <Grupo
+            numero={n()}
+            titulo={t.tipo}
+            ayuda={
+              lang === 'es' && (
+                <>
+                  ¿No sabés cuál elegir?{' '}
+                  <Link
+                    to={demosPath()}
+                    onClick={() => trackEvent('cta_click', { cta: 'demos', ubicacion: 'cotizador' })}
+                    className="font-semibold text-accent-text underline underline-offset-4"
+                  >
+                    Mirá una demo de cada uno
+                  </Link>
+                </>
+              )
+            }
+          >
             <div className="grid gap-3">
               {cotizador.tipos.map((x) => (
                 <Opcion
