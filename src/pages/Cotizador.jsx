@@ -57,6 +57,8 @@ const textos = {
     a: ' a ',
     mas: (nombre, monto, periodo) => `Más ${monto} ${periodo} de ${nombre.toLowerCase()}`,
     enviar: 'Mandame este presupuesto',
+    enviarCorto: 'Enviar',
+    verDetalle: 'Ver el detalle',
     mensaje: {
       saludo: 'Hola Daniel, armé un presupuesto estimado en tu web.',
       tipo: 'Tipo de sitio',
@@ -106,6 +108,8 @@ const textos = {
     a: ' to ',
     mas: (nombre, monto, periodo) => `Plus ${monto} ${periodo} for ${nombre.toLowerCase()}`,
     enviar: 'Email me this quote',
+    enviarCorto: 'Send',
+    verDetalle: 'See the breakdown',
     asunto: 'Website quote from your calculator',
     mensaje: {
       saludo: 'Hi Daniel, I put together an estimate on your website.',
@@ -269,6 +273,34 @@ function Opcion({ tipo = 'checkbox', name, checked, onChange, nombre, descripcio
   )
 }
 
+// Barra fija en mobile con el total, que se actualiza mientras la persona elige opciones.
+// Se esconde cuando se ve el resumen completo (en escritorio el resumen ya queda fijo al costado).
+function BarraEstimado({ resumen, t, total, children }) {
+  const [oculta, setOculta] = useState(false)
+  useEffect(() => {
+    const el = resumen.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(([entry]) => setOculta(entry.isIntersecting))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [resumen])
+
+  return (
+    <div
+      inert={oculta ? '' : undefined}
+      aria-hidden={oculta || undefined}
+      className={`fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 lg:hidden ${oculta ? 'translate-y-full' : ''}`}
+    >
+      <a href="#resumen" className="flex min-w-0 flex-1 flex-col leading-tight">
+        <span className="text-[0.8125rem] text-muted">{t.resumen}</span>
+        <span className="truncate text-lg font-semibold tracking-[-0.02em] tabular-nums">{total}</span>
+        <span className="sr-only">{t.verDetalle}</span>
+      </a>
+      {children}
+    </div>
+  )
+}
+
 export default function Cotizador() {
   const lang = useLang()
   const t = textos[lang]
@@ -285,6 +317,7 @@ export default function Cotizador() {
   const [hosting, setHosting] = useState(false)
   const [rubro, setRubro] = useState('')
   const empezo = useRef(false)
+  const resumenRef = useRef(null)
 
   // Evento único por visita: alguien empezó a usar la calculadora.
   function interaccion() {
@@ -328,6 +361,8 @@ export default function Cotizador() {
   ]
     .filter((linea) => linea !== null)
     .join('\n')
+
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t.asunto)}&body=${encodeURIComponent(mensaje)}`
 
   function alEnviar() {
     trackEvent('cotizador_enviar', {
@@ -513,7 +548,7 @@ export default function Cotizador() {
         </form>
 
         <aside aria-labelledby="resumen" className="lg:col-span-5">
-          <div data-oculta-barra-cta className="flex flex-col gap-5 rounded-3xl bg-night p-6 text-on-night sm:p-8 lg:sticky lg:top-28">
+          <div ref={resumenRef} className="flex flex-col gap-5 rounded-3xl bg-night p-6 text-on-night sm:p-8 lg:sticky lg:top-28">
             <h2 id="resumen" className="text-sm text-night-text">{t.resumen}</h2>
             <div aria-live="polite" aria-atomic="true" className="flex flex-col gap-1">
               <p className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight font-semibold tracking-[-0.03em] tabular-nums">
@@ -547,7 +582,7 @@ export default function Cotizador() {
               </WhatsAppButton>
             ) : (
               <a
-                href={`mailto:${site.email}?subject=${encodeURIComponent(t.asunto)}&body=${encodeURIComponent(mensaje)}`}
+                href={mailto}
                 onClick={() => {
                   trackEvent('click_email', { ubicacion: 'cotizador' })
                   alEnviar()
@@ -578,6 +613,25 @@ export default function Cotizador() {
           </div>
         </aside>
       </div>
+
+      <BarraEstimado resumen={resumenRef} t={t} total={m.rango(total, t)}>
+        {lang === 'es' ? (
+          <WhatsAppButton ubicacion="cotizador_barra" message={mensaje} className="h-12 shrink-0 px-5" onClick={alEnviar}>
+            {t.enviarCorto}
+          </WhatsAppButton>
+        ) : (
+          <a
+            href={mailto}
+            onClick={() => {
+              trackEvent('click_email', { ubicacion: 'cotizador_barra' })
+              alEnviar()
+            }}
+            className="btn btn-accent h-12 shrink-0 px-5"
+          >
+            {t.enviarCorto} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </BarraEstimado>
     </>
   )
 }
