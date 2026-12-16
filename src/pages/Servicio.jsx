@@ -145,7 +145,7 @@ function Landing({ servicio, lang }) {
           <p className="-mt-2 text-[0.9375rem] text-soft sm:-mt-4">
             {servicio.cotizador.texto}{' '}
             <Link
-              to={cotizadorPath()}
+              to={cotizadorPath(lang)}
               onClick={() => trackEvent('cta_click', { cta: 'cotizador', ubicacion: 'ficha_servicio', servicio: servicio.id })}
               className="font-semibold text-accent-text underline underline-offset-4"
             >

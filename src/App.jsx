@@ -21,6 +21,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="work/:slug" element={<Proyecto />} />
           <Route path="services/:slug" element={<Servicio />} />
+          <Route path="web-design-quote" element={<Cotizador />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="*" element={<NotFound />} />

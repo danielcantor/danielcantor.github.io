@@ -1,47 +1,47 @@
-// Calculadora de presupuesto de diseño web (/presupuesto-diseno-web/).
-// Es el único archivo que hay que tocar para cambiar precios, opciones o textos de la calculadora.
+// Calculadora de presupuesto de diseño web:
+// /presupuesto-diseno-web/ (español, en pesos) y /en/web-design-quote/ (inglés, en dólares).
+// Es el único archivo que hay que tocar para cambiar precios, opciones o textos.
 //
-// Cada precio es un rango { min, max } en la moneda de `moneda`. La calculadora suma los
-// mínimos y los máximos de lo elegido y muestra "entre X y Y".
-//
-// ⚠️ PRECIOS DE EJEMPLO: todos los montos de abajo son inventados, solo para probar.
-// Mientras `preciosDeEjemplo` sea true, la página muestra un aviso, no se indexa en Google
-// y queda fuera del sitemap. Cuando cargues los precios reales, pasalo a false.
+// Los precios se cargan en DÓLARES, como un rango { min, max } (si es un precio fijo, min y max iguales).
+// En la página en español se muestran en pesos, multiplicados por `dolar.valor`.
+// Lo que dice "EJEMPLO" todavía no lo definiste: mientras `preciosDeEjemplo` sea true,
+// la página muestra un aviso, no se indexa en Google y queda fuera del sitemap.
 
 export const cotizador = {
   preciosDeEjemplo: true,
 
-  // 'ARS' (pesos) o 'USD' (dólares).
-  moneda: 'ARS',
+  // Valor del dólar para pasar a pesos (pesos por cada dólar).
+  dolar: {
+    valor: 1500, // EJEMPLO: falta definir qué dólar usar.
+  },
 
-  // Tipo de sitio: el precio base. `paginasIncluidas` es cuántas páginas entran en el base;
-  // las que se agregan arriba de eso suman `paginaExtra` cada una.
+  // Tipo de sitio: el precio base. `paginasIncluidas` es cuántas páginas entran en el base.
   tipos: [
     {
       id: 'landing',
-      nombre: 'Landing de una página',
-      descripcion: 'Una sola página larga con todo: qué hacés, por qué elegirte y cómo contactarte.',
       paginasIncluidas: 1,
-      precio: { min: 300000, max: 450000 }, // EJEMPLO
+      precio: { min: 200, max: 200 },
+      es: { nombre: 'Landing de una página', descripcion: 'Una sola página con todo: qué hacés, por qué elegirte y cómo contactarte.' },
+      en: { nombre: 'One-page landing', descripcion: 'A single page with everything: what you do, why choose you and how to reach you.' },
     },
     {
       id: 'institucional',
-      nombre: 'Sitio institucional',
-      descripcion: 'Hasta 6 secciones o páginas: inicio, servicios, nosotros, casos, contacto.',
       paginasIncluidas: 6,
-      precio: { min: 650000, max: 950000 }, // EJEMPLO
+      precio: { min: 300, max: 300 }, // EJEMPLO: propuesta = landing + 5 páginas extra.
+      es: { nombre: 'Sitio institucional', descripcion: 'Hasta 6 secciones o páginas: inicio, servicios, nosotros, casos, contacto.' },
+      en: { nombre: 'Business website', descripcion: 'Up to 6 sections or pages: home, services, about, case studies, contact.' },
     },
     {
       id: 'tienda',
-      nombre: 'Tienda online',
-      descripcion: 'Catálogo, carrito y cobro online con Mercado Pago u otros medios de pago.',
       paginasIncluidas: 6,
-      precio: { min: 1200000, max: 1800000 }, // EJEMPLO
+      precio: { min: 800, max: 800 },
+      es: { nombre: 'Tienda online desde cero', descripcion: 'Catálogo, carrito y cobro online, desarrollada a medida.' },
+      en: { nombre: 'Custom online store', descripcion: 'Catalog, cart and online payments, built from scratch.' },
     },
   ],
 
-  // Cada página arriba de las incluidas en el tipo de sitio. `maxExtras` es el tope del selector.
-  paginaExtra: { min: 60000, max: 90000 }, // EJEMPLO
+  // Cada página extra cuesta este porcentaje del precio de la landing.
+  paginaExtra: { porcentajeDe: 'landing', porcentaje: 10 },
   maxExtras: 10,
 
   // Extras opcionales. `soloPara` limita un extra a ciertos tipos de sitio.
@@ -49,61 +49,77 @@ export const cotizador = {
   extras: [
     {
       id: 'blog',
-      nombre: 'Blog o novedades',
-      descripcion: 'Para publicar artículos que ayudan a aparecer en Google.',
-      precio: { min: 120000, max: 180000 }, // EJEMPLO
+      precio: { min: 60, max: 60 }, // EJEMPLO
+      es: { nombre: 'Blog o novedades', descripcion: 'Para publicar artículos que ayudan a aparecer en Google.' },
+      en: { nombre: 'Blog or news', descripcion: 'To publish articles that help you show up on Google.' },
     },
     {
       id: 'idioma',
-      nombre: 'Segundo idioma',
-      descripcion: 'Todo el sitio también en inglés u otro idioma.',
-      precio: { min: 150000, max: 250000 }, // EJEMPLO
+      precio: { min: 80, max: 80 }, // EJEMPLO
+      es: { nombre: 'Segundo idioma', descripcion: 'Todo el sitio también en inglés u otro idioma.' },
+      en: { nombre: 'Second language', descripcion: 'The whole site also in Spanish or another language.' },
     },
     {
       id: 'textos',
-      nombre: 'Redacción de textos',
-      descripcion: 'Escribo los textos de cada página pensando en tus clientes y en Google.',
-      precio: { min: 100000, max: 200000 }, // EJEMPLO
+      precio: { min: 50, max: 50 }, // EJEMPLO
+      es: { nombre: 'Redacción de textos', descripcion: 'Escribo los textos de cada página pensando en tus clientes y en Google.' },
+      en: { nombre: 'Copywriting', descripcion: 'I write the copy for every page with your customers and Google in mind.' },
     },
     {
       id: 'seo-local',
-      nombre: 'SEO local inicial',
-      descripcion: 'Perfil de Empresa en Google y páginas por zona para que te encuentren cerca.',
-      precio: { min: 120000, max: 200000 }, // EJEMPLO
+      precio: { min: 60, max: 60 }, // EJEMPLO
+      es: { nombre: 'SEO local inicial', descripcion: 'Perfil de Empresa en Google y páginas por zona para que te encuentren cerca.' },
+      en: { nombre: 'Local SEO setup', descripcion: 'Google Business Profile and location pages so nearby customers find you.' },
     },
     {
       id: 'turnos',
-      nombre: 'Turnos o reservas online',
-      descripcion: 'Que tus clientes saquen turno o reserven desde la web.',
-      precio: { min: 100000, max: 180000 }, // EJEMPLO
+      precio: { min: 50, max: 50 }, // EJEMPLO
+      es: { nombre: 'Turnos o reservas online', descripcion: 'Que tus clientes saquen turno o reserven desde la web.' },
+      en: { nombre: 'Online booking', descripcion: 'Let customers book appointments from your site.' },
     },
     {
       id: 'productos',
-      nombre: 'Carga de productos',
-      descripcion: 'Subo tus productos con fotos, precios y variantes. Se cobra cada 50 productos.',
       soloPara: ['tienda'],
-      porCantidad: { unidad: 'bloques de 50 productos', max: 10 },
-      precio: { min: 80000, max: 120000 }, // EJEMPLO (por cada bloque de 50)
+      porCantidad: { max: 10 },
+      precio: { min: 40, max: 40 }, // EJEMPLO (por cada bloque de 50)
+      es: { nombre: 'Carga de productos', descripcion: 'Subo tus productos con fotos, precios y variantes. Se cobra cada 50 productos.', unidad: 'bloques de 50 productos' },
+      en: { nombre: 'Product upload', descripcion: 'I upload your products with photos, prices and variants. Priced per 50 products.', unidad: 'blocks of 50 products' },
     },
   ],
 
   // Entrega urgente: recargo en porcentaje sobre el total. `null` para no ofrecerla.
   urgencia: {
-    nombre: 'Entrega urgente',
-    descripcion: 'Lo priorizo para tenerlo en menos tiempo que el plazo habitual.',
-    recargo: 30, // EJEMPLO (%)
+    recargo: 20,
+    es: { nombre: 'Entrega urgente', descripcion: 'Lo tenés listo en 72 horas hábiles.' },
+    en: { nombre: 'Rush delivery', descripcion: 'Ready in 72 business hours.' },
   },
 
-  // Mantenimiento mensual opcional. Se muestra aparte, como precio por mes. `null` para sacarlo.
+  // Costos que se repiten y se muestran aparte del total. `null` para sacar alguno.
+  // Mantenimiento: en dólares, por mes.
   mantenimiento: {
-    nombre: 'Mantenimiento mensual',
-    descripcion: 'Actualizaciones, cambios chicos, copias de seguridad y control de que todo funcione.',
-    precio: { min: 40000, max: 70000 }, // EJEMPLO (por mes)
+    precio: { min: 20, max: 20 }, // EJEMPLO (por mes)
+    es: { nombre: 'Mantenimiento mensual', descripcion: 'Actualizaciones, cambios chicos, copias de seguridad y control de que todo funcione.' },
+    en: { nombre: 'Monthly maintenance', descripcion: 'Updates, small changes, backups and making sure everything works.' },
+  },
+
+  // Hosting: precio en PESOS por año, tomado de las tarifas de DonWeb. Solo en español y solo para landings.
+  // Consultado en donweb.com el 16/12/2026 (IVA incluido). Revisar antes de publicar: DonWeb cambia sus precios.
+  hosting: {
+    soloPara: ['landing'],
+    precioArs: 46800, // EJEMPLO: plan Personal pagando 12 meses ($3.900/mes). Falta que elijas el plan.
+    es: {
+      nombre: 'Hosting de DonWeb',
+      descripcion: 'Lo contrato y configuro a tu nombre. El primer año al precio de DonWeb; después renueva a su tarifa.',
+    },
   },
 
   // Aclaraciones que se muestran debajo del total.
-  notas: [
-    'Es un estimado: el presupuesto final y cerrado te lo paso después del diagnóstico gratis.',
-    'No incluye hosting ni dominio. Te ayudo a contratarlos a tu nombre.', // EJEMPLO: confirmar si van incluidos.
-  ],
+  notas: {
+    es: [
+      'Es un estimado: el presupuesto final y cerrado te lo paso después del diagnóstico gratis.',
+      'Precios calculados en dólares y pasados a pesos.',
+      'El dominio .com.ar se registra en NIC Argentina a tu nombre.',
+    ],
+    en: ['This is an estimate: you get a fixed quote after the free audit.', 'Prices in US dollars. Hosting and domain are not included.'],
+  },
 }

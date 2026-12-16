@@ -53,15 +53,16 @@ export const prerenderRoutes = [
     alternates: { es: guiaPath(g.slug) },
     fuentes: fuentes.guia,
   })),
-  // Calculadora de presupuesto: solo en español. Con precios de ejemplo no va al sitemap (y la página es noindex).
-  {
-    path: cotizadorPath(),
-    file: fileFor(cotizadorPath()),
+  // Calculadora de presupuesto (pesos en español, dólares en inglés).
+  // Con precios de ejemplo no va al sitemap (y la página es noindex).
+  ...LANGS.map((lang) => ({
+    path: cotizadorPath(lang),
+    file: fileFor(cotizadorPath(lang)),
     sitemap: !cotizador.preciosDeEjemplo,
     priority: '0.8',
-    alternates: { es: cotizadorPath() },
+    alternates: alternates(cotizadorPath),
     fuentes: fuentes.cotizador,
-  },
+  })),
   // GitHub Pages sirve 404.html con estado 404 para cualquier ruta desconocida.
   { path: '/404', file: '404.html', sitemap: false },
 ]

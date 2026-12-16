@@ -376,6 +376,11 @@ const landingsEn = {
       ['You get', 'A live website and training'],
       ['Price', 'Fixed quote in USD'],
     ],
+    // Link to the cost calculator (/en/web-design-quote/), below the fact sheet.
+    cotizador: {
+      texto: 'Want a ballpark price first?',
+      link: 'Estimate your website cost',
+    },
     sintomas: {
       titulo: ['Is your current website ', 'holding you back?'],
       items: [
