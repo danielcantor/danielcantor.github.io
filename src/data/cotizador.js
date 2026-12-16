@@ -3,16 +3,20 @@
 // Es el único archivo que hay que tocar para cambiar precios, opciones o textos.
 //
 // Los precios se cargan en DÓLARES, como un rango { min, max } (si es un precio fijo, min y max iguales).
-// En la página en español se muestran en pesos, multiplicados por `dolar.valor`.
+// En la página en español se muestran en pesos, con el dólar oficial del día (ver `dolar`).
 // Lo que dice "EJEMPLO" todavía no lo definiste: mientras `preciosDeEjemplo` sea true,
 // la página muestra un aviso, no se indexa en Google y queda fuera del sitemap.
 
 export const cotizador = {
   preciosDeEjemplo: true,
 
-  // Valor del dólar para pasar a pesos (pesos por cada dólar).
+  // Dólar para pasar a pesos: el oficial (precio de venta) del día, de DolarApi.
+  // Se lee en el build (scripts/dolar.js) y el navegador lo actualiza cada 3 horas como mucho.
+  // Si no se puede leer, la página en español muestra los precios en dólares.
   dolar: {
-    valor: 1500, // EJEMPLO: falta definir qué dólar usar.
+    api: 'https://dolarapi.com/v1/dolares/oficial',
+    nombre: 'dólar oficial',
+    fuente: { nombre: 'DolarApi', url: 'https://dolarapi.com' }, // Piden citarlos al usar sus datos.
   },
 
   // Tipo de sitio: el precio base. `paginasIncluidas` es cuántas páginas entran en el base.
@@ -27,7 +31,7 @@ export const cotizador = {
     {
       id: 'institucional',
       paginasIncluidas: 6,
-      precio: { min: 300, max: 300 }, // EJEMPLO: propuesta = landing + 5 páginas extra.
+      precio: { min: 300, max: 300 },
       es: { nombre: 'Sitio institucional', descripcion: 'Hasta 6 secciones o páginas: inicio, servicios, nosotros, casos, contacto.' },
       en: { nombre: 'Business website', descripcion: 'Up to 6 sections or pages: home, services, about, case studies, contact.' },
     },
@@ -106,10 +110,11 @@ export const cotizador = {
   // Consultado en donweb.com el 16/12/2026 (IVA incluido). Revisar antes de publicar: DonWeb cambia sus precios.
   hosting: {
     soloPara: ['landing'],
-    precioArs: 46800, // EJEMPLO: plan Personal pagando 12 meses ($3.900/mes). Falta que elijas el plan.
+    precioArs: 46800, // Plan Personal pagando 12 meses ($3.900/mes).
+    gestion: 10, // Porcentaje que se suma por contratarlo y configurarlo.
     es: {
       nombre: 'Hosting de DonWeb',
-      descripcion: 'Lo contrato y configuro a tu nombre. El primer año al precio de DonWeb; después renueva a su tarifa.',
+      descripcion: 'Plan Personal de DonWeb: lo contrato y configuro a tu nombre. Incluye el primer año más la gestión; después renueva a la tarifa de DonWeb.',
     },
   },
 
@@ -117,7 +122,6 @@ export const cotizador = {
   notas: {
     es: [
       'Es un estimado: el presupuesto final y cerrado te lo paso después del diagnóstico gratis.',
-      'Precios calculados en dólares y pasados a pesos.',
       'El dominio .com.ar se registra en NIC Argentina a tu nombre.',
     ],
     en: ['This is an estimate: you get a fixed quote after the free audit.', 'Prices in US dollars. Hosting and domain are not included.'],

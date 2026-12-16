@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+/* global __DOLAR__ */
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Seo from '../components/Seo.jsx'
 import Acento from '../components/Acento.jsx'
@@ -13,7 +14,8 @@ import { trackEvent } from '../lib/analytics.js'
 // Calculadora de presupuesto de diseño web: la persona elige tipo de sitio, páginas y extras,
 // ve un rango estimado y lo manda (WhatsApp en español, email en inglés) con el mensaje armado.
 // Precios, opciones y textos de cada opción: src/data/cotizador.js.
-// En español se muestra en pesos (dólares × cotizador.dolar.valor); en inglés, en dólares.
+// En español se muestra en pesos al dólar oficial del día; en inglés, en dólares.
+// Si no se pudo leer el dólar, la página en español también muestra dólares.
 
 const textos = {
   es: {
@@ -46,6 +48,8 @@ const textos = {
     recargo: (p) => `+${p}% sobre el total`,
     porMes: 'por mes',
     porAnio: 'el primer año',
+    notaDolar: (valor, fecha) => `Pesos al dólar oficial (venta) de ${valor}${fecha ? `, actualizado el ${fecha}` : ''}. Fuente:`,
+    sinDolar: 'Precios en dólares: ahora no pudimos leer la cotización del dólar oficial.',
     rubro: '¿A qué se dedica tu negocio?',
     rubroAyuda: 'Opcional. Va en el mensaje para que llegues con el contexto ya contado.',
     rubroPh: 'Por ejemplo: estudio contable en Palermo',
@@ -60,6 +64,7 @@ const textos = {
       extras: 'Extras',
       si: 'sí',
       negocio: 'Mi negocio',
+      dolar: 'Dólar oficial',
       estimado: 'Estimado',
       cierre: '¿Lo charlamos?',
     },
@@ -118,18 +123,60 @@ const textos = {
 const servicioWeb = servicios.es.find((s) => s.id === 'sitios-web')
 const disponible = (item, tipo) => !item?.soloPara || item.soloPara.includes(tipo)
 
+// Dólar oficial: el del build (vite.config.js) y, en el navegador, el del día de DolarApi.
+// Se guarda en el navegador 3 horas, como recomienda DolarApi, para no consultarlo en cada visita.
+const DOLAR_DEL_BUILD = typeof __DOLAR__ === 'undefined' ? null : __DOLAR__
+const DOLAR_GUARDADO = 'cotizador-dolar'
+const DOLAR_VIGENCIA_MS = 3 * 60 * 60 * 1000
+
+function useDolar(activo) {
+  const [dolar, setDolar] = useState(DOLAR_DEL_BUILD)
+  useEffect(() => {
+    if (!activo) return
+    let cancelado = false
+    try {
+      const guardado = JSON.parse(localStorage.getItem(DOLAR_GUARDADO))
+      if (guardado?.dolar?.venta > 0 && Date.now() - guardado.consultado < DOLAR_VIGENCIA_MS) {
+        setDolar(guardado.dolar)
+        return
+      }
+    } catch {}
+    fetch(cotizador.dolar.api)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const venta = Number(data?.venta)
+        if (cancelado || !(venta > 0)) return
+        const nuevo = { venta, fecha: data.fechaActualizacion }
+        setDolar(nuevo)
+        try {
+          localStorage.setItem(DOLAR_GUARDADO, JSON.stringify({ consultado: Date.now(), dolar: nuevo }))
+        } catch {}
+      })
+      .catch(() => {})
+    return () => {
+      cancelado = true
+    }
+  }, [activo])
+  return dolar
+}
+
+const fechaDolar = (fecha) =>
+  new Date(fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' })
+
 // Formato de moneda por idioma: pesos redondeados de a cien, dólares sin decimales.
-function monedas(lang) {
-  const ars = lang === 'es'
+function monedas(lang, dolar) {
+  const ars = lang === 'es' && dolar?.venta > 0
   const moneda = ars ? 'ARS' : 'USD'
-  const formato = new Intl.NumberFormat(ars ? 'es-AR' : 'en-US', { style: 'currency', currency: moneda, maximumFractionDigits: 0 })
+  const formato = new Intl.NumberFormat(lang === 'es' ? 'es-AR' : 'en-US', { style: 'currency', currency: moneda, maximumFractionDigits: 0 })
   const paso = ars ? 100 : 1
   const redondear = (n) => Math.round(n / paso) * paso
   // Convierte un monto en dólares a la moneda de la página.
-  const desdeUsd = (usd) => (ars ? usd * cotizador.dolar.valor : usd)
+  const desdeUsd = (usd) => (ars ? usd * dolar.venta : usd)
   const precio = (n) => formato.format(redondear(n))
+  // Sin redondear, para montos exactos como el hosting o la cotización.
+  const exacto = (n) => formato.format(Math.round(n))
   const rango = ({ min, max }, t) => (redondear(min) === redondear(max) ? precio(min) : `${precio(min)}${t.a}${precio(max)}`)
-  return { moneda, redondear, desdeUsd, precio, rango }
+  return { moneda, redondear, desdeUsd, precio, exacto, rango }
 }
 
 const enMoneda = (m, { min, max }) => ({ min: m.desdeUsd(min), max: m.desdeUsd(max) })
@@ -225,7 +272,8 @@ function Opcion({ tipo = 'checkbox', name, checked, onChange, nombre, descripcio
 export default function Cotizador() {
   const lang = useLang()
   const t = textos[lang]
-  const m = monedas(lang)
+  const dolar = useDolar(lang === 'es')
+  const m = monedas(lang, dolar)
   const path = cotizadorPath(lang)
 
   const [tipoId, setTipoId] = useState(cotizador.tipos[0].id)
@@ -254,10 +302,12 @@ export default function Cotizador() {
   const paginaExtra = enMoneda(m, precioPaginaExtra())
 
   // Costos recurrentes, aparte del total.
-  const hostingDisponible = lang === 'es' && cotizador.hosting && disponible(cotizador.hosting, tipoId)
+  // El hosting tiene precio en pesos: solo se ofrece cuando la página está en pesos.
+  const hostingDisponible = m.moneda === 'ARS' && cotizador.hosting && disponible(cotizador.hosting, tipoId)
+  const precioHosting = cotizador.hosting ? cotizador.hosting.precioArs * (1 + (cotizador.hosting.gestion ?? 0) / 100) : 0
   const recurrentes = [
-    mantenimiento && cotizador.mantenimiento && { item: cotizador.mantenimiento, monto: enMoneda(m, cotizador.mantenimiento.precio), periodo: t.porMes },
-    hosting && hostingDisponible && { item: cotizador.hosting, monto: { min: cotizador.hosting.precioArs, max: cotizador.hosting.precioArs }, periodo: t.porAnio },
+    mantenimiento && cotizador.mantenimiento && { item: cotizador.mantenimiento, texto: m.rango(enMoneda(m, cotizador.mantenimiento.precio), t), periodo: t.porMes },
+    hosting && hostingDisponible && { item: cotizador.hosting, texto: m.exacto(precioHosting), periodo: t.porAnio },
   ].filter(Boolean)
 
   const tm = t.mensaje
@@ -271,8 +321,9 @@ export default function Cotizador() {
     urgente && cotizador.urgencia ? `• ${cotizador.urgencia[lang].nombre}: ${tm.si}` : null,
     ...recurrentes.map((r) => `• ${r.item[lang].nombre}: ${tm.si}`),
     rubro.trim() ? `• ${tm.negocio}: ${rubro.trim()}` : null,
+    m.moneda === 'ARS' ? `• ${tm.dolar}: ${m.exacto(dolar.venta)}` : null,
     '',
-    `${tm.estimado}: ${m.rango(total, t)}${recurrentes.map((r) => `. ${t.mas(r.item[lang].nombre, m.rango(r.monto, t), r.periodo)}`).join('')}.`,
+    `${tm.estimado}: ${m.rango(total, t)}${recurrentes.map((r) => `. ${t.mas(r.item[lang].nombre, r.texto, r.periodo)}`).join('')}.`,
     tm.cierre,
   ]
     .filter((linea) => linea !== null)
@@ -440,7 +491,7 @@ export default function Cotizador() {
                     onChange={con(() => setHosting((v) => !v))}
                     nombre={cotizador.hosting.es.nombre}
                     descripcion={cotizador.hosting.es.descripcion}
-                    precio={`${m.precio(cotizador.hosting.precioArs)} ${t.porAnio}`}
+                    precio={`${m.exacto(precioHosting)} ${t.porAnio}`}
                   />
                 )}
               </div>
@@ -476,7 +527,7 @@ export default function Cotizador() {
               </p>
               {recurrentes.map((r) => (
                 <p key={r.item[lang].nombre} className="text-night-text tabular-nums">
-                  {t.mas(r.item[lang].nombre, m.rango(r.monto, t), r.periodo)}
+                  {t.mas(r.item[lang].nombre, r.texto, r.periodo)}
                 </p>
               ))}
             </div>
@@ -511,6 +562,18 @@ export default function Cotizador() {
               {cotizador.notas[lang].map((nota) => (
                 <li key={nota}>{nota}</li>
               ))}
+              {lang === 'es' &&
+                (m.moneda === 'ARS' ? (
+                  <li>
+                    {t.notaDolar(m.exacto(dolar.venta), dolar.fecha ? fechaDolar(dolar.fecha) : null)}{' '}
+                    <a href={cotizador.dolar.fuente.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      {cotizador.dolar.fuente.nombre}
+                    </a>
+                    .
+                  </li>
+                ) : (
+                  <li>{t.sinDolar}</li>
+                ))}
             </ul>
           </div>
         </aside>
