@@ -14,7 +14,7 @@ const landingsEs = {
     eyebrow: 'Creación de sitios web',
     h1: ['Diseño web para pymes que necesitan ', 'más consultas'],
     bajada:
-      'Sitios a medida, rápidos y fáciles de editar, pensados para que quien entra entienda qué hacés y te escriba. Sin plantillas genéricas y con presupuesto cerrado.',
+      'Sitios a medida para pymes de Buenos Aires: rápidos, fáciles de editar y pensados para que quien entra entienda qué hacés y te escriba. Sin plantillas genéricas y con presupuesto cerrado.',
     ficha: [
       ['Para quién', 'Pymes, profesionales y emprendimientos'],
       ['Plazo', '3 a 5 semanas'],
@@ -28,6 +28,69 @@ const landingsEs = {
         'Se ve viejo o se rompe en el celular, que es desde donde entra la mayoría.',
         'Cada cambio depende de alguien que tarda semanas en responder.',
         'En Google aparece primero tu competencia, aunque vos hagas mejor el trabajo.',
+      ],
+    },
+    // Secciones extra de esta landing (opcionales: las otras landings no las llevan).
+    // En los textos de `audiencias`, `claves` y `zona` se puede usar **negrita** y [texto](/url).
+    audiencias: {
+      eyebrow: 'Para quién es',
+      titulo: ['Un sitio pensado para ', 'tu tipo de pyme'],
+      intro:
+        'La web de un comercio no tiene que hacer lo mismo que la de un estudio contable o una fábrica. Antes de diseñar, defino qué tiene que lograr según cómo te eligen tus clientes.',
+      items: [
+        {
+          titulo: 'Comercios y locales',
+          descripcion: 'Que te encuentren en Google y en Maps, vean qué vendés, tus horarios y cómo llegar, y te escriban por WhatsApp sin vueltas.',
+        },
+        {
+          titulo: 'Servicios profesionales y estudios',
+          descripcion: 'Explicar cada servicio con claridad, mostrar quién está detrás y que pedir una consulta o un turno lleve un solo paso.',
+        },
+        {
+          titulo: 'Pymes industriales y B2B',
+          descripcion: 'Mostrar productos y capacidades de forma ordenada para que un comprador entienda qué hacés y te pida una cotización.',
+        },
+        {
+          titulo: 'Emprendimientos que venden por redes',
+          descripcion:
+            'Tener un lugar propio, que no dependa del algoritmo, con tu catálogo ordenado. Si además querés cobrar online, lo vemos en la [asesoría de e-commerce](/servicios/asesoria-ecommerce/).',
+        },
+      ],
+    },
+    claves: {
+      eyebrow: 'Lo que no puede faltar',
+      titulo: ['Qué tiene que tener la web ', 'de una pyme'],
+      intro: 'Sea cual sea tu rubro, un sitio que trae consultas cumple con estas cinco cosas. Es lo primero que reviso en el diagnóstico.',
+      items: [
+        {
+          titulo: 'Se entiende en segundos',
+          descripcion: 'Apenas abre la página, quien entra sabe qué hacés, para quién y en qué zona, sin tener que bajar para descubrirlo.',
+        },
+        {
+          titulo: 'Anda rápido en el celular',
+          descripcion: 'La mayoría de las visitas llega desde el teléfono. Si tarda en cargar o hay que hacer zoom para leer, la gente se va.',
+        },
+        {
+          titulo: 'El contacto está a un toque',
+          descripcion: 'WhatsApp y formulario a la vista en cada página, no escondidos al final de todo.',
+        },
+        {
+          titulo: 'Google entiende qué hacés y dónde',
+          descripcion:
+            'Una página por servicio, títulos claros, datos estructurados y tu zona dicha en el texto. Lo explico paso a paso en la [guía de SEO local para pymes](/guias/seo-local-pymes/).',
+        },
+        {
+          titulo: 'Se puede medir',
+          descripcion: 'Saber cuántas visitas llegan, desde dónde y cuántas terminan en una consulta, para decidir con datos y no a ojo.',
+        },
+      ],
+    },
+    zona: {
+      eyebrow: 'Dónde trabajo',
+      titulo: ['Diseño web en Buenos Aires ', 'y en todo el país'],
+      parrafos: [
+        'Trabajo con pymes de la Ciudad y la provincia de Buenos Aires. Todo el proceso se puede hacer online: charlamos por videollamada o WhatsApp y seguís los avances en un link de prueba, así que también trabajo con negocios de otras provincias.',
+        'Si atendés en una zona puntual, la dejamos clara en el sitio y en tu Perfil de Empresa en Google, para que te encuentre quien busca cerca.',
       ],
     },
     incluye: [
@@ -90,6 +153,26 @@ const landingsEs = {
         pregunta: '¿Puedo editar el sitio yo mismo después?',
         respuesta:
           'Sí. Te dejo todo documentado y una capacitación para que puedas actualizar textos e imágenes sin depender de nadie.',
+      },
+      {
+        pregunta: '¿Con el sitio nuevo ya aparezco en Google?',
+        respuesta:
+          'El sitio sale con el SEO técnico de base: velocidad, metadatos, datos estructurados y alta en Google Search Console, para que Google lo entienda y lo indexe bien. Subir posiciones en búsquedas con competencia lleva varios meses de trabajo, y eso es lo que hago en la consultoría SEO.',
+      },
+      {
+        pregunta: '¿Necesito una tienda online o alcanza con un sitio web?',
+        respuesta:
+          'Si tus clientes te consultan antes de comprar o vendés servicios, alcanza con un sitio que traiga consultas. Si querés cobrar online, con carrito y medios de pago, lo que necesitás es una tienda, y eso lo vemos en la asesoría de e-commerce.',
+      },
+      {
+        pregunta: '¿Trabajás solo con pymes de Buenos Aires?',
+        respuesta:
+          'No. Trabajo con pymes de Buenos Aires y, como todo el proceso se puede hacer online, también con negocios de otras provincias.',
+      },
+      {
+        pregunta: '¿Qué necesito tener listo para empezar?',
+        respuesta:
+          'Para el diagnóstico alcanza con contarme qué vendés y a quién. Para el sitio vamos a necesitar tu logo, los textos y fotos de tu negocio; si te falta algo, lo resolvemos en la propuesta.',
       },
     ],
     cta: '¿Arrancamos con tu sitio?',

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import Seo from '../components/Seo.jsx'
 import Acento from '../components/Acento.jsx'
+import Texto from '../components/Texto.jsx'
 import WhatsAppButton from '../components/WhatsAppButton.jsx'
 import { getGuia } from '../data/guias.js'
 import { getTrabajo } from '../data/trabajos.js'
@@ -18,28 +19,6 @@ const lang = 'es'
 
 const fechaLarga = (iso) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-
-// Formato mínimo de los textos de la guía: **negrita**, `código` y [texto](url).
-function Texto({ children }) {
-  const partes = children.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g)
-  return partes.map((parte, i) => {
-    if (parte.startsWith('**')) return <strong key={i}>{parte.slice(2, -2)}</strong>
-    if (parte.startsWith('`')) return <code key={i}>{parte.slice(1, -1)}</code>
-    const link = parte.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-    if (link) {
-      const [, texto, href] = link
-      return href.startsWith('/') ? (
-        <Link key={i} to={href}>{texto}</Link>
-      ) : (
-        <a key={i} href={href} target="_blank" rel="noopener noreferrer">
-          {texto}
-          <span className="sr-only">{ui[lang].nuevaPestana}</span>
-        </a>
-      )
-    }
-    return parte
-  })
-}
 
 function Bloque({ bloque }) {
   if (bloque.p) return <p><Texto>{bloque.p}</Texto></p>

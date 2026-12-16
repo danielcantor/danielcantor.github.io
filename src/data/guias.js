@@ -285,6 +285,7 @@ function mostrar_cuotas_mercado_pago() {
       'Cuando alguien busca “contador en Palermo” o “plomero cerca”, Google muestra primero un mapa con tres negocios. Te explico cómo decide cuáles, y los cinco pasos para que el tuyo tenga chances de estar ahí.',
     publicado: '2026-12-09',
     servicio: 'seo',
+    relacionados: ['sitios-web'],
     cta: {
       titulo: '¿Vemos cómo te encuentra Google en tu zona?',
       bajada: 'Reviso tu Perfil de Empresa, tus reseñas y tu sitio, y te digo qué cambiar primero. El diagnóstico es gratis.',
@@ -427,6 +428,9 @@ function mostrar_cuotas_mercado_pago() {
               '**Datos estructurados** de tipo `LocalBusiness` (o uno más específico, como `ProfessionalService` o `Dentist`), que le confirman a Google tu dirección, tus horarios y tu rubro.',
               '**Rápido y cómodo en el celular**, que es desde donde se hace la mayoría de las búsquedas locales.',
             ],
+          },
+          {
+            p: 'Si tu sitio actual no cumple con esto, o todavía no tenés uno, es lo que resuelvo en el [diseño web para pymes](/servicios/diseno-web/).',
           },
           {
             nota: {
@@ -706,7 +710,9 @@ function mostrar_cuotas_mercado_pago() {
 export const getGuia = (slug) => guias.find((g) => g.slug === slug)
 
 // Guías de un servicio (por id), para enlazarlas desde su landing.
-export const guiasDeServicio = (idServicio) => guias.filter((g) => g.servicio === idServicio)
+// `relacionados` (ids de otros servicios) suma la guía a esas landings sin cambiar su servicio principal.
+export const guiasDeServicio = (idServicio) =>
+  guias.filter((g) => g.servicio === idServicio || g.relacionados?.includes(idServicio))
 
 // Guía relacionada con un caso de trabajo, si la hay.
 export const guiaDeTrabajo = (slugTrabajo) => guias.find((g) => g.trabajo === slugTrabajo)

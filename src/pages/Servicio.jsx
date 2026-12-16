@@ -9,6 +9,7 @@ import AccordionItem from '../components/AccordionItem.jsx'
 import Contacto from '../components/Contacto.jsx'
 import WhatsAppButton from '../components/WhatsAppButton.jsx'
 import Acento from '../components/Acento.jsx'
+import Texto from '../components/Texto.jsx'
 import { getServicio } from '../data/landings.js'
 import { servicios } from '../data/servicios.js'
 import { getTrabajos } from '../data/trabajos.js'
@@ -158,6 +159,29 @@ function Landing({ servicio, lang }) {
         </SectionHeading>
       </Reveal>
 
+      {servicio.audiencias && (
+        <Reveal as="section" aria-labelledby="para-quien" className={seccion}>
+          <SectionHeading
+            id="para-quien"
+            numero={n()}
+            eyebrow={servicio.audiencias.eyebrow}
+            title={<Acento partes={servicio.audiencias.titulo} />}
+            intro={servicio.audiencias.intro}
+          >
+            <ul className="mt-4 grid gap-x-6 sm:grid-cols-2">
+              {servicio.audiencias.items.map((item) => (
+                <li key={item.titulo} className="flex flex-col gap-2 border-t border-line py-5 sm:py-6">
+                  <h3 className="text-[1.1875rem] font-semibold tracking-[-0.015em] sm:text-[1.375rem]">{item.titulo}</h3>
+                  <p className="text-[0.9375rem] text-soft md:text-base">
+                    <Texto lang={lang}>{item.descripcion}</Texto>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </SectionHeading>
+        </Reveal>
+      )}
+
       <section aria-labelledby="incluye" className={seccion}>
         <SectionHeading
           id="incluye"
@@ -183,6 +207,37 @@ function Landing({ servicio, lang }) {
         </SectionHeading>
       </section>
 
+      {servicio.claves && (
+        <section aria-labelledby="claves" className={seccion}>
+          <SectionHeading
+            id="claves"
+            numero={n()}
+            eyebrow={servicio.claves.eyebrow}
+            title={<Acento partes={servicio.claves.titulo} />}
+            intro={servicio.claves.intro}
+          >
+            <ol className="filas mt-4">
+              {servicio.claves.items.map((item, i) => (
+                <Reveal
+                  as="li"
+                  key={item.titulo}
+                  delay={i * 80}
+                  className="grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-1 py-4 sm:py-5.5 md:grid-cols-[3.5rem_minmax(0,4fr)_minmax(0,6fr)] md:gap-6"
+                >
+                  <span aria-hidden="true" className="serif text-[1.375rem] leading-none text-accent-text sm:text-2xl">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="text-[1.0625rem] font-semibold tracking-[-0.015em] sm:text-[1.375rem]">{item.titulo}</h3>
+                  <p className="col-start-2 text-[0.9375rem] text-soft md:col-auto md:text-base">
+                    <Texto lang={lang}>{item.descripcion}</Texto>
+                  </p>
+                </Reveal>
+              ))}
+            </ol>
+          </SectionHeading>
+        </section>
+      )}
+
       <section aria-labelledby="proceso" className={seccion}>
         <SectionHeading id="proceso" numero={n()} eyebrow={t.proceso} title={<Acento partes={t.procesoTitulo} />}>
           <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -201,6 +256,20 @@ function Landing({ servicio, lang }) {
             <div className="filas mt-4">
               {casos.map((trabajo, i) => (
                 <TrabajoFila key={trabajo.slug} trabajo={trabajo} numero={i + 1} lang={lang} />
+              ))}
+            </div>
+          </SectionHeading>
+        </Reveal>
+      )}
+
+      {servicio.zona && (
+        <Reveal as="section" aria-labelledby="zona" className={seccion}>
+          <SectionHeading id="zona" numero={n()} eyebrow={servicio.zona.eyebrow} title={<Acento partes={servicio.zona.titulo} />}>
+            <div className="flex max-w-2xl flex-col gap-4 border-t border-line pt-5 text-[1.0625rem] text-soft">
+              {servicio.zona.parrafos.map((parrafo) => (
+                <p key={parrafo}>
+                  <Texto lang={lang}>{parrafo}</Texto>
+                </p>
               ))}
             </div>
           </SectionHeading>
