@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { contactoHref } from '../data/navegacion.js'
 import { site } from '../config/site.js'
-import { useLang } from '../i18n/index.js'
+import { useLang, cotizadorPath } from '../i18n/index.js'
 import { ui } from '../i18n/ui.js'
 import { trackEvent } from '../lib/analytics.js'
 import WhatsAppButton from './WhatsAppButton.jsx'
@@ -12,6 +12,7 @@ import { MailIcon } from './icons.jsx'
 // Se esconde mientras se ve algún elemento marcado con data-oculta-barra-cta
 // (los botones del hero, la sección de contacto y el CTA de cada caso), donde ya están esas mismas acciones.
 // En inglés, el contacto directo es por email en lugar de WhatsApp.
+// En la calculadora de presupuesto no se muestra: esa página tiene su propia barra con el total.
 export default function MobileCtaBar() {
   const { pathname } = useLocation()
   const [hidden, setHidden] = useState(false)
@@ -33,6 +34,8 @@ export default function MobileCtaBar() {
     targets.forEach((target) => observer.observe(target))
     return () => observer.disconnect()
   }, [pathname])
+
+  if (pathname === cotizadorPath(lang)) return null
 
   return (
     <div
