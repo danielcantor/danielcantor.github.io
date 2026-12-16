@@ -53,41 +53,21 @@ export const cotizador = {
   extras: [
     {
       id: 'blog',
-      precio: { min: 60, max: 60 }, // EJEMPLO
+      precio: { min: 100, max: 100 },
       es: { nombre: 'Blog o novedades', descripcion: 'Para publicar artículos que ayudan a aparecer en Google.' },
       en: { nombre: 'Blog or news', descripcion: 'To publish articles that help you show up on Google.' },
     },
     {
       id: 'idioma',
-      precio: { min: 80, max: 80 }, // EJEMPLO
+      precio: { min: 60, max: 60 },
       es: { nombre: 'Segundo idioma', descripcion: 'Todo el sitio también en inglés u otro idioma.' },
       en: { nombre: 'Second language', descripcion: 'The whole site also in Spanish or another language.' },
     },
     {
       id: 'textos',
-      precio: { min: 50, max: 50 }, // EJEMPLO
+      precio: { min: 30, max: 30 },
       es: { nombre: 'Redacción de textos', descripcion: 'Escribo los textos de cada página pensando en tus clientes y en Google.' },
       en: { nombre: 'Copywriting', descripcion: 'I write the copy for every page with your customers and Google in mind.' },
-    },
-    {
-      id: 'seo-local',
-      precio: { min: 60, max: 60 }, // EJEMPLO
-      es: { nombre: 'SEO local inicial', descripcion: 'Perfil de Empresa en Google y páginas por zona para que te encuentren cerca.' },
-      en: { nombre: 'Local SEO setup', descripcion: 'Google Business Profile and location pages so nearby customers find you.' },
-    },
-    {
-      id: 'turnos',
-      precio: { min: 50, max: 50 }, // EJEMPLO
-      es: { nombre: 'Turnos o reservas online', descripcion: 'Que tus clientes saquen turno o reserven desde la web.' },
-      en: { nombre: 'Online booking', descripcion: 'Let customers book appointments from your site.' },
-    },
-    {
-      id: 'productos',
-      soloPara: ['tienda'],
-      porCantidad: { max: 10 },
-      precio: { min: 40, max: 40 }, // EJEMPLO (por cada bloque de 50)
-      es: { nombre: 'Carga de productos', descripcion: 'Subo tus productos con fotos, precios y variantes. Se cobra cada 50 productos.', unidad: 'bloques de 50 productos' },
-      en: { nombre: 'Product upload', descripcion: 'I upload your products with photos, prices and variants. Priced per 50 products.', unidad: 'blocks of 50 products' },
     },
   ],
 
