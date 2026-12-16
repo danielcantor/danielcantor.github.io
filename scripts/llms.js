@@ -8,7 +8,8 @@ import { faq } from '../src/data/faq.js'
 import { sobreMi } from '../src/data/sobreMi.js'
 import { ui } from '../src/i18n/ui.js'
 import { guias } from '../src/data/guias.js'
-import { homePath, servicioPath, trabajoPath, guiaPath } from '../src/i18n/paths.js'
+import { cotizador } from '../src/data/cotizador.js'
+import { homePath, servicioPath, trabajoPath, guiaPath, cotizadorPath } from '../src/i18n/paths.js'
 
 const textos = {
   es: { servicios: 'Servicios', trabajos: 'Casos de trabajo', faq: 'Preguntas frecuentes', contacto: 'Contacto' },
@@ -31,6 +32,11 @@ function seccion(lang) {
   if (lang === 'es') {
     lineas.push('', '## Guías', '')
     for (const g of guias) lineas.push(`- [${g.seoTitle}](${absoluteUrl(guiaPath(g.slug))}): ${g.seoDescription}`)
+    // Con precios de ejemplo la calculadora no se anuncia.
+    if (!cotizador.preciosDeEjemplo) {
+      lineas.push('', '## Herramientas', '')
+      lineas.push(`- [Calculadora de presupuesto de diseño web](${absoluteUrl(cotizadorPath())}): elegís tipo de sitio, páginas y extras y ves un rango de precio estimado.`)
+    }
   }
   lineas.push('', `## ${t.faq}${lang === 'en' ? ' (English)' : ''}`, '')
   for (const item of faq[lang]) lineas.push(`- **${item.pregunta}** ${item.respuesta}`)

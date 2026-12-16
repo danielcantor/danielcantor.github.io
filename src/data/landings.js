@@ -21,6 +21,11 @@ const landingsEs = {
       ['Te llevás', 'Sitio publicado y capacitación'],
       ['Precio', 'Presupuesto cerrado'],
     ],
+    // Link a la calculadora de presupuesto (/presupuesto-diseno-web/), debajo de la ficha.
+    cotizador: {
+      texto: '¿Querés una idea del precio antes de hablar?',
+      link: 'Calculá tu presupuesto estimado',
+    },
     sintomas: {
       titulo: ['¿Tu sitio actual ', 'te frena?'],
       items: [
@@ -371,6 +376,11 @@ const landingsEn = {
       ['You get', 'A live website and training'],
       ['Price', 'Fixed quote in USD'],
     ],
+    // Link to the cost calculator (/en/web-design-quote/), below the fact sheet.
+    cotizador: {
+      texto: 'Want a ballpark price first?',
+      link: 'Estimate your website cost',
+    },
     sintomas: {
       titulo: ['Is your current website ', 'holding you back?'],
       items: [

@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { prerenderRoutes } from './src/routes.js'
 import { fechasPorRuta } from './scripts/fechas.js'
+import { dolarDelBuild } from './scripts/dolar.js'
 
 // En `vite preview` imitamos a GitHub Pages: las rutas desconocidas
 // devuelven dist/404.html con estado 404 en lugar de index.html.
@@ -28,13 +29,15 @@ function githubPages404() {
 }
 
 // Dominio propio en GitHub Pages: el sitio se sirve desde la raíz.
-export default defineConfig(({ isPreview }) => ({
+export default defineConfig(async ({ isPreview }) => ({
   base: '/',
   appType: isPreview ? 'mpa' : 'spa',
   plugins: [react(), tailwindcss(), githubPages404()],
   // Fecha de última modificación de cada página (según git), para el dateModified del JSON-LD.
   define: {
     __FECHAS__: JSON.stringify(fechasPorRuta(prerenderRoutes)),
+    // Dólar oficial del día del build, para la calculadora de presupuesto (null si no se pudo leer).
+    __DOLAR__: JSON.stringify(await dolarDelBuild()),
   },
   ssr: {
     // react-helmet-async se publica como CommonJS: lo empaquetamos en el build SSR.

@@ -20,6 +20,7 @@ export const servicioPath = (slugs, lang = 'es') => (lang === 'en' ? `/en/servic
 
 // La misma página en el otro idioma (o la home, si no tiene equivalente).
 export function alternatePath(pathname, lang) {
+  if (/^\/(?:presupuesto-diseno-web|en\/web-design-quote)\/?$/.test(pathname)) return cotizadorPath(lang)
   const caso = pathname.match(/^\/(?:trabajos|en\/work)\/([^/]+)\/?$/)
   if (caso) return trabajoPath(caso[1], lang)
   const servicio = pathname.match(/^\/(?:servicios|en\/services)\/([^/]+)\/?$/)
@@ -29,3 +30,6 @@ export function alternatePath(pathname, lang) {
 
 // Guías: por ahora solo en español.
 export const guiaPath = (slug) => `/guias/${slug}/`
+
+// Calculadora de presupuesto de diseño web.
+export const cotizadorPath = (lang = 'es') => (lang === 'en' ? '/en/web-design-quote/' : '/presupuesto-diseno-web/')
