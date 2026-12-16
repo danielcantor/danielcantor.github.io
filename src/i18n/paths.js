@@ -29,3 +29,6 @@ export function alternatePath(pathname, lang) {
 
 // Guías: por ahora solo en español.
 export const guiaPath = (slug) => `/guias/${slug}/`
+
+// Calculadora de presupuesto de diseño web: solo en español.
+export const cotizadorPath = () => '/presupuesto-diseno-web/'

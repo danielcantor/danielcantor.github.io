@@ -16,7 +16,7 @@ import { getTrabajos } from '../data/trabajos.js'
 import { guiasDeServicio } from '../data/guias.js'
 import { site } from '../config/site.js'
 import { sitio, persona, faqPage, servicioSchema } from '../data/schema.js'
-import { useLang, homePath, sectionHref, servicioPath, guiaPath } from '../i18n/index.js'
+import { useLang, homePath, sectionHref, servicioPath, guiaPath, cotizadorPath } from '../i18n/index.js'
 import { ui } from '../i18n/ui.js'
 import { trackEvent } from '../lib/analytics.js'
 import NotFound from './NotFound.jsx'
@@ -140,6 +140,19 @@ function Landing({ servicio, lang }) {
             </div>
           ))}
         </dl>
+
+        {servicio.cotizador && (
+          <p className="-mt-2 text-[0.9375rem] text-soft sm:-mt-4">
+            {servicio.cotizador.texto}{' '}
+            <Link
+              to={cotizadorPath()}
+              onClick={() => trackEvent('cta_click', { cta: 'cotizador', ubicacion: 'ficha_servicio', servicio: servicio.id })}
+              className="font-semibold text-accent-text underline underline-offset-4"
+            >
+              {servicio.cotizador.link} <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        )}
       </header>
 
       <Reveal as="section" aria-labelledby="problema" className={seccion}>

@@ -1,7 +1,8 @@
 import { trabajos } from './data/trabajos.js'
 import { servicios } from './data/servicios.js'
 import { guias } from './data/guias.js'
-import { LANGS, homePath, trabajoPath, servicioPath, guiaPath } from './i18n/paths.js'
+import { cotizador } from './data/cotizador.js'
+import { LANGS, homePath, trabajoPath, servicioPath, guiaPath, cotizadorPath } from './i18n/paths.js'
 
 // "/trabajos/x/" → "trabajos/x/index.html"
 const fileFor = (path) => `${path.slice(1)}index.html`
@@ -13,6 +14,7 @@ const fuentes = {
   servicio: [...comunes, 'src/pages/Servicio.jsx', 'src/data/landings.js', 'src/data/servicios.js', 'src/data/proceso.js', 'src/data/guias.js'],
   trabajo: [...comunes, 'src/pages/Proyecto.jsx', 'src/data/trabajos.js', 'src/data/guias.js', 'public/img/trabajos'],
   guia: [...comunes, 'src/pages/Guia.jsx', 'src/data/guias.js'],
+  cotizador: [...comunes, 'src/pages/Cotizador.jsx', 'src/data/cotizador.js'],
 }
 
 const alternates = (pathFor) => Object.fromEntries(LANGS.map((lang) => [lang, pathFor(lang)]))
@@ -51,6 +53,15 @@ export const prerenderRoutes = [
     alternates: { es: guiaPath(g.slug) },
     fuentes: fuentes.guia,
   })),
+  // Calculadora de presupuesto: solo en español. Con precios de ejemplo no va al sitemap (y la página es noindex).
+  {
+    path: cotizadorPath(),
+    file: fileFor(cotizadorPath()),
+    sitemap: !cotizador.preciosDeEjemplo,
+    priority: '0.8',
+    alternates: { es: cotizadorPath() },
+    fuentes: fuentes.cotizador,
+  },
   // GitHub Pages sirve 404.html con estado 404 para cualquier ruta desconocida.
   { path: '/404', file: '404.html', sitemap: false },
 ]
