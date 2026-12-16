@@ -2,7 +2,8 @@ import { trabajos } from './data/trabajos.js'
 import { servicios } from './data/servicios.js'
 import { guias } from './data/guias.js'
 import { cotizador } from './data/cotizador.js'
-import { LANGS, homePath, trabajoPath, servicioPath, guiaPath, cotizadorPath } from './i18n/paths.js'
+import { demos } from './data/demos.js'
+import { LANGS, homePath, trabajoPath, servicioPath, guiaPath, cotizadorPath, demosPath, demoPath } from './i18n/paths.js'
 
 // "/trabajos/x/" → "trabajos/x/index.html"
 const fileFor = (path) => `${path.slice(1)}index.html`
@@ -15,6 +16,7 @@ const fuentes = {
   trabajo: [...comunes, 'src/pages/Proyecto.jsx', 'src/data/trabajos.js', 'src/data/guias.js', 'public/img/trabajos'],
   guia: [...comunes, 'src/pages/Guia.jsx', 'src/data/guias.js'],
   cotizador: [...comunes, 'src/pages/Cotizador.jsx', 'src/data/cotizador.js'],
+  demos: [...comunes, 'src/pages/Demos.jsx', 'src/data/demos.js'],
 }
 
 const alternates = (pathFor) => Object.fromEntries(LANGS.map((lang) => [lang, pathFor(lang)]))
@@ -63,6 +65,10 @@ export const prerenderRoutes = [
     alternates: alternates(cotizadorPath),
     fuentes: fuentes.cotizador,
   })),
+  // Galería de webs demo (solo en español): se indexa.
+  { path: demosPath(), file: fileFor(demosPath()), sitemap: true, priority: '0.7', alternates: { es: demosPath() }, fuentes: fuentes.demos },
+  // Cada demo: negocio ficticio, así que no se indexa (la página es noindex) y queda fuera del sitemap.
+  ...demos.map((d) => ({ path: demoPath(d.slug), file: fileFor(demoPath(d.slug)), sitemap: false })),
   // GitHub Pages sirve 404.html con estado 404 para cualquier ruta desconocida.
   { path: '/404', file: '404.html', sitemap: false },
 ]

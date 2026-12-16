@@ -16,7 +16,7 @@ import { getTrabajos } from '../data/trabajos.js'
 import { guiasDeServicio } from '../data/guias.js'
 import { site } from '../config/site.js'
 import { sitio, persona, faqPage, servicioSchema } from '../data/schema.js'
-import { useLang, homePath, sectionHref, servicioPath, guiaPath, cotizadorPath } from '../i18n/index.js'
+import { useLang, homePath, sectionHref, servicioPath, guiaPath, cotizadorPath, demosPath } from '../i18n/index.js'
 import { ui } from '../i18n/ui.js'
 import { trackEvent } from '../lib/analytics.js'
 import NotFound from './NotFound.jsx'
@@ -151,6 +151,20 @@ function Landing({ servicio, lang }) {
             >
               {servicio.cotizador.link} <span aria-hidden="true">→</span>
             </Link>
+            {servicio.demos && (
+              <>
+                {' '}
+                {servicio.demos.texto}{' '}
+                <Link
+                  to={demosPath()}
+                  onClick={() => trackEvent('cta_click', { cta: 'demos', ubicacion: 'ficha_servicio', servicio: servicio.id })}
+                  className="font-semibold text-accent-text underline underline-offset-4"
+                >
+                  {servicio.demos.link}
+                </Link>
+                .
+              </>
+            )}
           </p>
         )}
       </header>

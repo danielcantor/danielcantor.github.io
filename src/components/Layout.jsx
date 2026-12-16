@@ -6,7 +6,8 @@ import MobileCtaBar from './MobileCtaBar.jsx'
 import SugerenciaIdioma from './SugerenciaIdioma.jsx'
 import { useT } from '../i18n/index.js'
 
-export default function Layout() {
+// `children` sirve para usar el marco del sitio fuera de las rutas anidadas (por ejemplo, una demo que no existe).
+export default function Layout({ children }) {
   const t = useT()
 
   return (
@@ -21,7 +22,7 @@ export default function Layout() {
       <SugerenciaIdioma />
       <Navbar />
       <main id="contenido">
-        <Outlet />
+        {children ?? <Outlet />}
       </main>
       <Footer />
       <MobileCtaBar />
